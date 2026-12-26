@@ -40,13 +40,13 @@ import {
   EDITORIAL_EASE,
   MagneticWrap,
   MaskedHeadline,
-  ScrollChapterRail,
   SectionReveal,
   SpotlightCard,
   StaggerGroup,
   StaggerItem,
   TiltFrame,
 } from '../ui/SectionEffects';
+import { SectionLabel } from '../ui/SectionLabel';
 
 const Marquee: typeof MarqueeImport =
   typeof MarqueeImport === 'function' ||
@@ -57,18 +57,6 @@ const Marquee: typeof MarqueeImport =
 interface HomePageProps {
   onNavigate: (path: string) => void;
 }
-
-const HOME_CHAPTERS = [
-  { id: 'hero', label: 'Top' },
-  { id: 'services', label: 'Services' },
-  { id: 'why-us', label: 'Why Us' },
-  { id: 'service-area', label: 'Counties' },
-  { id: 'cpr', label: 'CPR' },
-  { id: 'mission', label: 'Mission' },
-  { id: 'stories', label: 'Stories' },
-  { id: 'steps', label: 'Start' },
-  { id: 'contact', label: 'Contact' },
-];
 
 const RIBBON_ITEMS = [
   'Skilled Nursing',
@@ -215,9 +203,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
   return (
     <div ref={containerRef} className="overflow-x-clip bg-white relative">
-      {/* Right-Edge Desktop Chapter Progress Rail */}
-      <ScrollChapterRail chapters={HOME_CHAPTERS} />
-
       {/* ------------------------------------------------------------
           01. PATTERNED DEEP-TEAL HERO + AURORA + 3D TILT COLLAGE
       ------------------------------------------------------------ */}
@@ -231,9 +216,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="grid lg:grid-cols-12 gap-12 items-center">
             {/* Left Expressive Headline */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="hero-stagger inline-flex items-center gap-2.5 text-[13px] font-semibold text-[#F5B841]">
-                <span className="w-8 h-[2px] bg-[#E59B11]" aria-hidden="true" />
-                <span>{SITE_INFO.logoSlogan}</span>
+              <div className="hero-stagger">
+                <SectionLabel tone="dark">{SITE_INFO.logoSlogan}</SectionLabel>
               </div>
 
               <MaskedHeadline
@@ -359,12 +343,12 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ------------------------------------------------------------
           02. KINETIC SERVICES RIBBON (react-fast-marquee)
       ------------------------------------------------------------ */}
-      <div className="bg-white py-5 border-b border-[#E4ECEA] overflow-hidden" aria-label="Programs overview">
+      <div className="bg-white py-6 border-b border-[#E4ECEA] overflow-hidden" aria-label="Programs overview">
         <Marquee autoFill pauseOnHover speed={42} gradient gradientColor="#ffffff" gradientWidth={72}>
           {RIBBON_ITEMS.map((item, idx) => (
-            <span key={item} className="inline-flex items-center gap-5 mx-5 text-[15px] font-display font-bold text-[#17433B]">
+            <span key={item} className="inline-flex items-center gap-6 mx-6 text-[18px] sm:text-[22px] font-display font-bold text-[#17433B]">
               <span
-                className="w-2 h-2 rotate-45 shrink-0"
+                className="w-2.5 h-2.5 rotate-45 shrink-0"
                 style={{
                   backgroundColor:
                     idx % 3 === 0 ? '#D62828' : idx % 3 === 1 ? '#E59B11' : '#2A6E61',
@@ -411,9 +395,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="space-y-2.5">
               <SectionReveal variant="left">
-                <p className="text-[13px] font-bold text-[#2A6E61] uppercase tracking-[0.06em]">
+                <SectionLabel>
                   Our Services
-                </p>
+                </SectionLabel>
               </SectionReveal>
               <MaskedHeadline
                 as="h2"
@@ -612,9 +596,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
           <div className="lg:col-span-6 space-y-6 lg:pl-6">
             <SectionReveal variant="right">
-              <p className="text-[13px] font-bold text-[#2A6E61] uppercase tracking-[0.06em]">
+              <SectionLabel>
                 Why Ability Care
-              </p>
+              </SectionLabel>
             </SectionReveal>
             <MaskedHeadline
               as="h2"
@@ -671,9 +655,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <SectionReveal variant="left">
-              <p className="text-[13px] font-bold text-[#2A6E61] uppercase tracking-[0.06em]">
+              <SectionLabel>
                 Service Area
-              </p>
+              </SectionLabel>
             </SectionReveal>
             <MaskedHeadline
               as="h2"
@@ -859,10 +843,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-6 space-y-6">
             <SectionReveal variant="left">
-              <div className="inline-flex items-center gap-2 text-[13px] font-bold text-[#F5B841]">
-                <HeartPulse className="w-4 h-4 text-[#D62828]" />
-                <span>AHA BLS &amp; CPR Certification</span>
-              </div>
+              <SectionLabel tone="dark" icon={<HeartPulse className="w-5 h-5 shrink-0" />}>
+                AHA BLS &amp; CPR Certification
+              </SectionLabel>
             </SectionReveal>
             <MaskedHeadline
               as="h2"
@@ -947,9 +930,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <AmbientAurora />
         <div className="max-w-[1200px] mx-auto px-5 sm:px-8 lg:px-10 text-center space-y-10 relative z-10">
           <SectionReveal variant="rise">
-            <p className="text-[13px] font-bold text-[#F5B841] uppercase tracking-[0.08em]">
+            <SectionLabel tone="dark">
               Our Mission
-            </p>
+            </SectionLabel>
           </SectionReveal>
           <blockquote className="mission-quote-wrap font-display text-[clamp(1.7rem,3.4vw,2.75rem)] font-bold leading-[1.28] tracking-[-0.02em]">
             &ldquo;
@@ -979,9 +962,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <div className="max-w-[1060px] mx-auto px-5 sm:px-8 lg:px-10">
           <SectionReveal variant="scale">
             <SpotlightCard className="rounded-[32px] bg-[#F7FAF9] border border-[#DCEBE6] p-8 sm:p-14 text-center space-y-8">
-              <p className="text-[13px] font-bold text-[#2A6E61] uppercase tracking-[0.06em]">
-                Stories from Clients
-              </p>
+              <div className="mb-8">
+                <SectionLabel>Stories from Clients</SectionLabel>
+              </div>
               <div className="min-h-[160px] flex items-center justify-center">
                 <AnimatePresence mode="wait">
                   <motion.div
@@ -1091,9 +1074,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <div className="lg:col-span-5 hero-teal-canvas relative text-white p-8 sm:p-12 flex flex-col justify-between gap-10 overflow-hidden">
               <AmbientAurora />
               <div className="relative z-10 space-y-4">
-                <p className="text-[13px] font-bold text-[#F5B841] uppercase tracking-[0.06em]">
+                <SectionLabel tone="dark">
                   Let&rsquo;s Talk
-                </p>
+                </SectionLabel>
                 <h2 className="font-display text-[36px] sm:text-[42px] font-extrabold leading-[1.05]">
                   Ready for better care at home?
                 </h2>

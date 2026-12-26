@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import {
   CPR_COURSES,
+  EMPLOYEE_FORMS,
   ENROLLMENT_STEPS,
   EXTERNAL_RESOURCES,
   FEEDBACK_THEMES,
@@ -24,6 +25,7 @@ import {
   IMAGES,
   PHILOSOPHY_PILLARS,
   REAL_LINKS,
+  RESOURCE_GROUPS,
   SERVICES,
   SITE_INFO,
   SOCIAL_LINKS,
@@ -42,6 +44,7 @@ import {
   StaggerItem,
   TiltFrame,
 } from '../ui/SectionEffects';
+import { SectionLabel } from '../ui/SectionLabel';
 
 interface NavProps {
   onNavigate: (path: string) => void;
@@ -67,10 +70,7 @@ function PatternedHero({
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
         <div className={`${image ? 'lg:col-span-7' : 'lg:col-span-9'} space-y-4`}>
           <SectionReveal immediate variant="left">
-            <p className="inline-flex items-center gap-2.5 text-[13px] font-bold text-[#F5B841] uppercase tracking-[0.06em]">
-              <span className="w-6 h-[2px] bg-[#E59B11]" aria-hidden="true" />
-              <span>{eyebrow}</span>
-            </p>
+            <SectionLabel tone="dark">{eyebrow}</SectionLabel>
           </SectionReveal>
           <MaskedHeadline
             as="h1"
@@ -764,33 +764,88 @@ export function ResourcesPage() {
       <PatternedHero
         eyebrow="Resources"
         title="Helpful Links &"
-        accent="Family Survey."
-        subtitle="Trusted health directories and our Client Satisfaction Survey."
+        accent="Family Support."
+        subtitle="Trusted health organizations, caregiver support, and forms for our team, all in one place."
+        image={IMAGES.storyHealingHome}
       />
 
-      <section className="py-20 section-pattern-mist">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16">
-          <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" stagger={0.07}>
-            {EXTERNAL_RESOURCES.map((res) => (
-              <StaggerItem key={res.url}>
-                <SpotlightCard className="bg-white rounded-2xl p-6 border border-[#DCEBE6] hover:border-[#2A6E61] transition-colors h-full">
-                  <a
-                    href={res.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="block space-y-2 h-full"
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <h2 className="font-display text-[19px] font-bold text-[#0E1F1C]">{res.name}</h2>
-                      <ExternalLink className="w-4 h-4 text-[#2A6E61] shrink-0" />
-                    </div>
-                    <p className="text-[14px] text-[#405551]">{res.description}</p>
-                  </a>
-                </SpotlightCard>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
+      <section className="py-20 lg:py-24 bg-white">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
+          {RESOURCE_GROUPS.map((group) => (
+            <div key={group.id} className="grid lg:grid-cols-12 gap-6 lg:gap-12">
+              <div className="lg:col-span-4">
+                <SectionReveal variant="left">
+                  <h2 className="font-display text-[30px] sm:text-[36px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#0E1F1C] text-balance">
+                    {group.title}
+                  </h2>
+                  <p className="mt-3 text-[16px] leading-[1.6] text-[#405551] max-w-[38ch]">{group.intro}</p>
+                </SectionReveal>
+              </div>
+              <ul className="lg:col-span-8 border-t border-[#CBDCD7]">
+                {EXTERNAL_RESOURCES.filter((res) => res.group === group.id).map((res) => (
+                  <li key={res.url} className="border-b border-[#CBDCD7]">
+                    <a
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between gap-5 py-5 sm:px-4 rounded-lg hover:bg-[#EEF5F3] transition-colors"
+                    >
+                      <span className="min-w-0">
+                        <span className="block font-display text-[20px] sm:text-[22px] font-bold text-[#0E1F1C] group-hover:text-[#2A6E61] transition-colors">
+                          {res.name}
+                        </span>
+                        <span className="block mt-1 text-[16px] text-[#405551]">{res.description}</span>
+                        <span className="block mt-1 text-[14px] font-semibold text-[#2A6E61]">
+                          {new URL(res.url).hostname.replace(/^www\./, '')}
+                        </span>
+                      </span>
+                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#EEF5F3] text-[#17433B] shrink-0 group-hover:bg-[#17433B] group-hover:text-white transition-colors">
+                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                        <span className="sr-only">(opens in a new tab)</span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
 
+      <section className="pb-20 lg:pb-24 bg-white">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+          <div className="hero-teal-canvas rounded-[28px] text-white p-8 sm:p-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div className="lg:col-span-5 space-y-4">
+              <SectionLabel tone="dark">For Our Employees</SectionLabel>
+              <h2 className="font-display text-[30px] sm:text-[36px] font-extrabold leading-[1.08]">Weekly forms</h2>
+              <p className="text-[16px] leading-[1.6] text-white/80 max-w-[42ch]">
+                Choose the form for the county you work in. You&rsquo;ll need your access code.
+              </p>
+            </div>
+            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+              {EMPLOYEE_FORMS.map((form) => (
+                <a
+                  key={form.url}
+                  href={form.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-6 text-[#0E1F1C] hover:bg-[#FDF0D0] transition-colors"
+                >
+                  <span>
+                    <span className="block text-[14px] font-semibold text-[#2A6E61]">Employee Weekly Form</span>
+                    <span className="block mt-1 font-display text-[20px] font-bold leading-snug">{form.counties}</span>
+                  </span>
+                  <ExternalLink className="w-5 h-5 text-[#2A6E61] shrink-0" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 section-pattern-mist">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
           <div className="max-w-[760px] mx-auto bg-white rounded-[28px] p-8 sm:p-10 shadow-md space-y-5">
             <h2 className="font-display text-[28px] font-bold text-[#0E1F1C]">Client Satisfaction Survey</h2>
             {sent ? (

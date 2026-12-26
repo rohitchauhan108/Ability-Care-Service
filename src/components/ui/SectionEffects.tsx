@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useSpring, useTransform } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
 import TiltImport from 'react-parallax-tilt';
 
 const Tilt: typeof TiltImport =
@@ -457,98 +457,5 @@ export function AnimatedConnectorPath() {
         </defs>
       </svg>
     </div>
-  );
-}
-
-/**
- * ScrollChapterRail
- * Subtle desktop right-side chapter progress indicator with jump links.
- */
-interface Chapter {
-  id: string;
-  label: string;
-}
-
-export function ScrollChapterRail({ chapters }: { chapters: Chapter[] }) {
-  const { scrollYProgress } = useScroll();
-  const scaleY = useSpring(scrollYProgress, { stiffness: 160, damping: 28 });
-  const pct = useTransform(scrollYProgress, (v) => Math.round(v * 100));
-  const [activeId, setActiveId] = useState(chapters[0]?.id ?? '');
-  const [progressText, setProgressText] = useState(0);
-
-  React.useEffect(() => {
-    const unsub = pct.on('change', (latest) => setProgressText(latest));
-    const onScroll = () => {
-      let current = chapters[0]?.id ?? '';
-      for (const ch of chapters) {
-        const el = document.getElementById(ch.id);
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          if (rect.top <= window.innerHeight * 0.42) {
-            current = ch.id;
-          }
-        }
-      }
-      setActiveId(current);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => {
-      unsub();
-      window.removeEventListener('scroll', onScroll);
-    };
-  }, [chapters, pct]);
-
-  const jump = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-  return (
-    <aside
-      aria-label="Page sections"
-      className="hidden xl:flex fixed right-5 top-1/2 -translate-y-1/2 z-30 flex-col items-end gap-2.5"
-    >
-      <div className="relative flex flex-col items-end gap-2 pr-3.5">
-        <div className="absolute right-0 top-1 bottom-1 w-[2px] rounded-full bg-[#CBDCD7]/70 overflow-hidden">
-          <motion.div
-            style={{ scaleY, transformOrigin: '50% 0%' }}
-            className="w-full h-full bg-gradient-to-b from-[#D62828] via-[#E59B11] to-[#17433B]"
-          />
-        </div>
-        {chapters.map((ch) => {
-          const isActive = activeId === ch.id;
-          return (
-            <button
-              key={ch.id}
-              type="button"
-              onClick={() => jump(ch.id)}
-              className="group flex items-center gap-2 text-right cursor-pointer"
-              aria-label={`Jump to ${ch.label}`}
-            >
-              <span
-                className={`text-[11px] font-semibold px-2 py-0.5 rounded-full transition-all whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#0D2924] text-[#F5B841] opacity-100 translate-x-0 shadow-sm'
-                    : 'bg-white/90 text-[#17433B] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 shadow-sm border border-[#DCEBE6]'
-                }`}
-              >
-                {ch.label}
-              </span>
-              <span
-                className={`w-2 h-2 rounded-full transition-transform ${
-                  isActive ? 'bg-[#E59B11] scale-125' : 'bg-[#7A9C95] group-hover:bg-[#17433B]'
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
-      <span className="font-mono text-[10px] font-bold text-[#405551] bg-white/85 backdrop-blur-sm px-1.5 py-0.5 rounded border border-[#DCEBE6] tabular-nums">
-        {String(progressText).padStart(2, '0')}%
-      </span>
-    </aside>
   );
 }

@@ -42,6 +42,7 @@ export interface CprCourse {
 }
 
 export interface ExternalResource {
+  group: 'families' | 'organizations';
   name: string;
   url: string;
   description: string;
@@ -108,6 +109,7 @@ export const REAL_LINKS = {
   contactUs: 'https://abilitycareservices.com/home-health-care-contact-us',
   ceuChoice: 'http://www.ceuchoice.com',
   weeklyForm: 'https://abilitycareservices.com/weekly-form',
+  citrusWeeklyForm: 'https://abilitycareservices.com/citrus-weekly-form',
 };
 
 export const SOCIAL_LINKS = [
@@ -435,30 +437,65 @@ export const CPR_COURSES: CprCourse[] = [
 
 export const EXTERNAL_RESOURCES: ExternalResource[] = [
   {
+    group: 'families',
     name: "Alzheimer's Association",
     url: 'https://www.alz.org/',
-    description: 'Dementia care guidance & caregiver support.',
+    description: 'Dementia care guidance and caregiver support.',
   },
   {
+    group: 'families',
     name: 'Medicare.gov',
     url: 'https://www.medicare.gov/',
-    description: 'Official home health coverage info.',
+    description: 'Official home health coverage information.',
   },
   {
+    group: 'families',
     name: 'Caregiving.com',
     url: 'https://www.caregiving.com/',
     description: 'Practical support for family caregivers.',
   },
   {
+    group: 'organizations',
     name: 'National Institutes of Health',
-    url: 'https://www.nih.gov/',
-    description: 'Evidence-based health resources.',
+    url: 'https://www.nih.gov/health-information',
+    description: 'Evidence-based health information.',
   },
   {
+    group: 'organizations',
+    name: 'American Public Health Association',
+    url: 'https://www.apha.org/',
+    description: 'Public health news, topics, and advocacy.',
+  },
+  {
+    group: 'organizations',
     name: 'Home Care Association of America',
     url: 'https://www.hcaoa.org/',
-    description: 'National home care quality standards.',
+    description: 'National home care standards and education.',
   },
+  {
+    group: 'organizations',
+    name: 'Pleural Mesothelioma',
+    url: 'https://www.pleuralmesothelioma.com/cancer/',
+    description: 'Information about pleural mesothelioma cancer.',
+  },
+];
+
+export const RESOURCE_GROUPS: { id: ExternalResource['group']; title: string; intro: string }[] = [
+  {
+    id: 'families',
+    title: 'For families & caregivers',
+    intro: 'Coverage details and day-to-day support for the people you care for.',
+  },
+  {
+    id: 'organizations',
+    title: 'Health organizations',
+    intro: 'Health information and national organizations worth knowing.',
+  },
+];
+
+export const EMPLOYEE_FORMS = [
+  { counties: 'Hernando, Lake & Sumter', url: REAL_LINKS.weeklyForm },
+  { counties: 'Citrus', url: REAL_LINKS.citrusWeeklyForm },
 ];
 
 export const PHILOSOPHY_PILLARS = [

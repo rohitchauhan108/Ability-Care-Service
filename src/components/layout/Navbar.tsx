@@ -157,7 +157,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
             {/* Zone 2: Clean single-line links */}
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-7 text-[14px] font-semibold text-[#1D3530]"
+              className="hidden lg:flex items-center gap-7 text-[16px] font-semibold text-[#1D3530]"
             >
               <a
                 href="/about"
@@ -190,7 +190,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 >
                   <span>Services</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                    className={`w-4 h-4 transition-transform duration-200 ${
                       servicesOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -290,6 +290,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 { label: 'CPR Info', path: '/cpr-information' },
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Careers', path: '/careers' },
+                { label: 'Resources', path: '/resources' },
               ].map((item) => (
                 <a
                   key={item.path}
