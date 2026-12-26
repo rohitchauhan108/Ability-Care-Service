@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+/* Brand System Derived Directly From the Official Ability Care Services Logo:
+   - Logo Slate-Teal:  #4E7D72
+   - Rich Brand Teal:  #2A6E61 / #17433B / #0D2924
+   - Logo Amber-Gold:  #E59B11 / #F5B841
+   - Logo Vital Red:   #D62828
+*/
+@theme {
+  --color-brand: #17433B;
+  --color-brand-dark: #0D2924;
+  --color-brand-mid: #2A6E61;
+  --color-brand-logo: #4E7D72;
+  --color-brand-mist: #EEF5F3;
+  --color-brand-tint: #DCEBE6;
+  --color-brand-line: #CBDCD7;
+  --color-gold: #E59B11;
+  --color-gold-bright: #F5B841;
+  --color-gold-soft: #FEF5E3;
+  --color-vital: #D62828;
+  --color-ink: #0E1F1C;
+  --color-ink-soft: #405551;
+  --color-ink-muted: #5C726D;
+
+  --font-display: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #ffffff;
+    color: #0E1F1C;
+    font-family: var(--font-sans);
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2A6E61;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .focus-light:focus-visible {
+    outline: 2px solid #F5B841;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Logo Progression Signature Line (Red -> Gold -> Teal) */
+.logo-accent-bar {
+  background: linear-gradient(90deg, #D62828 0%, #E59B11 45%, #2A6E61 100%);
+}
+
+/* Rich Patterned Hero Background (Deep Teal + Ambient Glow + Architectural Grid) */
+.hero-teal-canvas {
+  background-color: #0D2924;
+  background-image:
+    radial-gradient(ellipse 68% 60% at 82% 24%, rgba(78, 125, 114, 0.42), transparent 65%),
+    radial-gradient(ellipse 46% 50% at 12% 88%, rgba(229, 155, 17, 0.18), transparent 60%),
+    radial-gradient(ellipse 35% 35% at 45% 0%, rgba(42, 110, 97, 0.35), transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+/* Soft Patterned Light Surface (Subtle Teal/Gold Mesh + Dots) */
+.section-pattern-mist {
+  background-color: #EEF5F3;
+  background-image:
+    radial-gradient(circle at 92% 10%, rgba(229, 155, 17, 0.10), transparent 36%),
+    radial-gradient(circle at 8% 92%, rgba(42, 110, 97, 0.12), transparent 40%),
+    radial-gradient(rgba(23, 67, 59, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 30px 30px;
+}
+
+/* Subtle Architectural Line Grid */
+.section-pattern-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(23, 67, 59, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 67, 59, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Smooth Infinite Marquee Ticker */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Animated Floating Motion */
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.float-slow {
+  animation: gentleFloat 6.5s ease-in-out infinite;
+}
+
+/* Soft Drifting Ambient Aurora Orbs for Dark Teal Heroes */
+@keyframes auroraDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -6%, 0) scale(1.12);
+  }
+}
+
+@keyframes auroraDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 5%, 0) scale(1.08);
+  }
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(72px);
+  will-change: transform;
+  pointer-events: none;
+}
+
+.aurora-orb-1 {
+  width: 44vw;
+  max-width: 560px;
+  height: 44vw;
+  max-height: 560px;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(78, 125, 114, 0.52) 0%, rgba(42, 110, 97, 0.08) 65%, transparent 100%);
+  animation: auroraDriftA 16s ease-in-out infinite;
+}
+
+.aurora-orb-2 {
+  width: 34vw;
+  max-width: 420px;
+  height: 34vw;
+  max-height: 420px;
+  bottom: -14%;
+  left: -6%;
+  background: radial-gradient(circle, rgba(229, 155, 17, 0.24) 0%, rgba(229, 155, 17, 0.04) 65%, transparent 100%);
+  animation: auroraDriftB 20s ease-in-out infinite;
+}
+
+.aurora-orb-3 {
+  width: 26vw;
+  max-width: 320px;
+  height: 26vw;
+  max-height: 320px;
+  top: 38%;
+  left: 42%;
+  background: radial-gradient(circle, rgba(86, 184, 166, 0.2) 0%, transparent 70%);
+  animation: auroraDriftA 24s ease-in-out infinite reverse;
+}
+
+/* Soft Scroll Cue Bounce */
+@keyframes scrollCueBob {
+  0%, 100% { transform: translateY(0); opacity: 0.75; }
+  50% { transform: translateY(6px); opacity: 1; }
+}
+
+.scroll-cue-bob {
+  animation: scrollCueBob 2.2s ease-in-out infinite;
+}
+
+/* Modern link underline */
+.modern-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.modern-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modern-link:hover::after,
+.modern-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+.action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+  transition: gap 0.24s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
+}
+
+.action-link:hover {
+  gap: 0.72rem;
+}
+
+/* Smooth Lenis Rules */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .float-slow,
+  .aurora-orb,
+  .scroll-cue-bob {
+    animation: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================================================
+   ACCESSIBILITY WIDGET MODES (VISUAL IMPAIRMENT SUPPORT)
+   Controlled via data-* attributes on <html>
+============================================================ */
+html[data-a11y-scale="115"] { font-size: 115%; }
+html[data-a11y-scale="130"] { font-size: 130%; }
+html[data-a11y-scale="145"] { font-size: 145%; }
+
+html[data-a11y-contrast="high"] {
+  filter: contrast(1.28) saturate(1.1);
+}
+
+html[data-a11y-contrast="dark"] {
+  filter: invert(0.92) hue-rotate(180deg);
+}
+html[data-a11y-contrast="dark"] img,
+html[data-a11y-contrast="dark"] video,
+html[data-a11y-contrast="dark"] svg.no-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+html[data-a11y-grayscale="true"] {
+  filter: grayscale(100%);
+}
+html[data-a11y-contrast="high"][data-a11y-grayscale="true"] {
+  filter: contrast(1.3) grayscale(100%);
+}
+html[data-a11y-contrast="dark"][data-a11y-grayscale="true"] {
+  filter: invert(0.92) hue-rotate(180deg) grayscale(100%);
+}
+
+html[data-a11y-links="true"] a,
+html[data-a11y-links="true"] button {
+  text-decoration: underline !important;
+  text-decoration-thickness: 2px !important;
+  text-underline-offset: 4px !important;
+  outline: 1.5px solid #E59B11 !important;
+  outline-offset: 2px !important;
+}
+
+html[data-a11y-spacing="true"] body {
+  letter-spacing: 0.045em !important;
+  word-spacing: 0.12em !important;
+  line-height: 1.85 !important;
+}
+
+html[data-a11y-readable="true"] body,
+html[data-a11y-readable="true"] h1,
+html[data-a11y-readable="true"] h2,
+html[data-a11y-readable="true"] h3,
+html[data-a11y-readable="true"] h4 {
+  font-family: Arial, Verdana, "Helvetica Neue", sans-serif !important;
+  letter-spacing: 0.02em !important;
+}
+
+html[data-a11y-cursor="true"],
+html[data-a11y-cursor="true"] * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M6 4l22 14-10 2-4 10L6 4z' fill='%230D2924' stroke='%23FFFFFF' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 6 4, auto !important;
+}
+
+html[data-a11y-motion="paused"] .marquee-track,
+html[data-a11y-motion="paused"] .float-slow,
+html[data-a11y-motion="paused"] * {
+  animation-play-state: paused !important;
+  transition-duration: 0.01ms !important;
+}
+

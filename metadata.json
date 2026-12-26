@@ -1,0 +1,6 @@
+{
+  "name": "Ability Care Services",
+  "description": "Compassionate home health and personal home care in Clermont, Florida — skilled nursing, therapy, home health aides, companionship, and homemaking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
