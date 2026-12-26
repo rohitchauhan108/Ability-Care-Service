@@ -14,6 +14,7 @@ import {
   SpotlightCard,
   TiltFrame,
 } from '../ui/SectionEffects';
+import { SectionLabel } from '../ui/SectionLabel';
 
 type FaqCategory = 'all' | 'home-health' | 'home-care' | 'cpr' | 'getting-started';
 
@@ -141,10 +142,7 @@ export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void })
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
           <div className="lg:col-span-7 space-y-4">
             <SectionReveal immediate variant="left">
-              <p className="inline-flex items-center gap-2.5 text-[13px] font-bold text-[#F5B841] uppercase tracking-[0.06em]">
-                <span className="w-6 h-[2px] bg-[#E59B11]" aria-hidden="true" />
-                <span>Frequently Asked Questions</span>
-              </p>
+              <SectionLabel tone="dark">Frequently Asked Questions</SectionLabel>
             </SectionReveal>
             <MaskedHeadline
               as="h1"
