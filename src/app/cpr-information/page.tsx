@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
 import { CprView } from '../../components/PageViews';
-import { CPR_CLASSES_ENABLED, CPR_COURSES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, CPR_PAGE_ENABLED, CPR_COURSES, SITE_INFO } from '../../data/siteData';
 
 export const metadata: Metadata = {
   title: 'CPR Information: BLS & CPR Classes in Clermont, FL',
@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  // Temporary redirect while classes are paused, so old links and bookmarks still work.
-  if (!CPR_CLASSES_ENABLED) redirect('/');
+  // Temporary redirect when the page is turned off, so old links and bookmarks still work.
+  if (!CPR_PAGE_ENABLED) redirect('/');
 
   const coursesJsonLd = {
     '@context': 'https://schema.org',
@@ -36,10 +36,13 @@ export default function Page() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesJsonLd) }}
-      />
+      {/* Course listings are only offered to search engines while classes are running. */}
+      {CPR_CLASSES_ENABLED && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(coursesJsonLd) }}
+        />
+      )}
       <CprView />
     </>
   );

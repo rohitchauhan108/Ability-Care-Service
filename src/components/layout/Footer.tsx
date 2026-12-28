@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowUpRight, ExternalLink, MapPin, Phone, Mail, Clock } from 'lucide-react';
-import { CPR_CLASSES_ENABLED, EMPLOYEE_FORMS, REAL_LINKS, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, CPR_PAGE_ENABLED, EMPLOYEE_FORMS, REAL_LINKS, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -72,7 +72,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: 'About Us', path: '/about' },
                 { label: 'Mission Statement', path: '/mission' },
                 { label: 'Enrollment', path: '/enrollment' },
-                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
+                ...(CPR_PAGE_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Family Guide', path: '/resources' },
                 { label: 'Client Stories', path: '/testimonials' },

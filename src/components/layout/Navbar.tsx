@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
-import { CPR_CLASSES_ENABLED, SERVICES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, CPR_PAGE_ENABLED, SERVICES, SITE_INFO } from '../../data/siteData';
 
 interface NavbarProps {
   currentPath: string;
@@ -289,7 +289,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               </div>
 
               {[
-                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
+                ...(CPR_PAGE_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Careers', path: '/careers' },
                 { label: 'Family Guide', path: '/resources' },
@@ -371,7 +371,7 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 { label: 'Home', path: '/' },
                 { label: 'About Us', path: '/about' },
                 { label: 'Services', path: '/services' },
-                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
+                ...(CPR_PAGE_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Enrollment', path: '/enrollment' },
                 { label: 'Careers', path: '/careers' },

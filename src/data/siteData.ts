@@ -49,10 +49,13 @@ export interface ExternalResource {
 
 /**
  * AHA BLS & CPR classes are paused at the client's request.
- * Set to `true` to bring back every CPR mention: the /cpr-information page,
- * menu links, home page section, FAQs, form option, sitemap entry and SEO text.
+ * Set to `true` when classes resume: removes the paused notice on the CPR page and
+ * brings back registration, the home page section, FAQs, form option and SEO text.
  */
 export const CPR_CLASSES_ENABLED: boolean = false;
+
+/** Shows the /cpr-information page with its menu, footer and sitemap links. */
+export const CPR_PAGE_ENABLED: boolean = true;
 
 export const IMAGES = {
   logo: '/src/assets/images/ability_care_logo.png',

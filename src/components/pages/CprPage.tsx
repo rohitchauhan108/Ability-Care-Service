@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { CalendarDays, ChevronDown, Download, ExternalLink, MapPin, Phone } from 'lucide-react';
-import { IMAGES, REAL_LINKS, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, IMAGES, REAL_LINKS, SITE_INFO } from '../../data/siteData';
 import { SectionReveal } from '../ui/SectionEffects';
 import { PatternedHero } from './InternalPages';
 
@@ -119,9 +119,26 @@ export function CprPage() {
         eyebrow="CPR Information"
         title="CPR & BLS"
         accent="Classes."
-        subtitle="Ability Care Services is proud to offer the following classes at our training site or we can come to you!"
+        subtitle={
+          CPR_CLASSES_ENABLED
+            ? 'Ability Care Services is proud to offer the following classes at our training site or we can come to you!'
+            : 'Course descriptions, prices, and class policies.'
+        }
         image={IMAGES.cprTraining}
       />
+
+      {!CPR_CLASSES_ENABLED && (
+        <div className={`${WRAP} pt-8 lg:pt-12`}>
+          <p className="rounded-[18px] border border-[#EBC777] bg-[#FDF0D0] px-6 py-5 text-[17px] leading-[1.55] text-[#0E1F1C]">
+            <strong>Classes are currently paused.</strong> The details below are for reference. For
+            questions, call{' '}
+            <a href={SITE_INFO.phoneHref} className="font-bold text-[#17433B] underline underline-offset-4">
+              {SITE_INFO.phone}
+            </a>
+            .
+          </p>
+        </div>
+      )}
 
       {/* Course descriptions */}
       <section className="py-16 lg:py-24">
@@ -205,23 +222,26 @@ export function CprPage() {
 
           <div className="hero-teal-canvas rounded-[24px] text-white p-7 sm:p-10 self-start">
             <h2 className="font-display text-[28px] sm:text-[32px] font-extrabold leading-tight">
-              Register for a class
+              {CPR_CLASSES_ENABLED ? 'Register for a class' : 'Registration is paused'}
             </h2>
             <p className="mt-4 text-[16px] leading-[1.6] text-white/85">
-              For classes starting within 24 hours of scheduled date/time, please contact the agency
-              office at {SITE_INFO.phone} to inquire about availability.
+              {CPR_CLASSES_ENABLED
+                ? `For classes starting within 24 hours of scheduled date/time, please contact the agency office at ${SITE_INFO.phone} to inquire about availability.`
+                : 'We are not taking class registrations right now. Please call our office with any questions.'}
             </p>
             <div className="mt-7 flex flex-col items-start gap-3">
-              <a
-                href={REAL_LINKS.cprCalendar}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="focus-light inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[16px] font-bold hover:bg-[#F5B841] transition-colors"
-              >
-                <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                <span>Course calendar &amp; registration</span>
-                <ExternalLink className="w-4 h-4" aria-hidden="true" />
-              </a>
+              {CPR_CLASSES_ENABLED && (
+                <a
+                  href={REAL_LINKS.cprCalendar}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="focus-light inline-flex items-center gap-2.5 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[16px] font-bold hover:bg-[#F5B841] transition-colors"
+                >
+                  <CalendarDays className="w-4 h-4" aria-hidden="true" />
+                  <span>Course calendar &amp; registration</span>
+                  <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                </a>
+              )}
               <a
                 href={SITE_INFO.phoneHref}
                 className="focus-light inline-flex items-center gap-2.5 px-7 py-4 rounded-full border border-white/30 text-[16px] font-bold hover:bg-white/10 transition-colors"
