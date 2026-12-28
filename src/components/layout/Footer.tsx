@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowUpRight, ExternalLink, MapPin, Phone, Mail, Clock } from 'lucide-react';
-import { EXTERNAL_RESOURCES, REAL_LINKS, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, EMPLOYEE_FORMS, REAL_LINKS, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -36,7 +36,10 @@ export function Footer({ onNavigate }: FooterProps) {
               />
             </a>
             <p className="text-[15px] leading-relaxed text-white/78">
-              Medicare-certified home health, personal home care, and AHA BLS CPR training serving Hernando, Lake, Sumter, and Citrus counties from Clermont, Florida.
+              {CPR_CLASSES_ENABLED
+                ? 'Medicare-certified home health, personal home care, and AHA BLS CPR training'
+                : 'ACHC accredited, Medicare-certified home health and personal home care'}{' '}
+              serving Hernando, Lake, Sumter, and Citrus counties from Clermont, Florida.
             </p>
           </div>
 
@@ -69,9 +72,9 @@ export function Footer({ onNavigate }: FooterProps) {
                 { label: 'About Us', path: '/about' },
                 { label: 'Mission Statement', path: '/mission' },
                 { label: 'Enrollment', path: '/enrollment' },
-                { label: 'CPR Info', path: '/cpr-information' },
+                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
-                { label: 'Resources', path: '/resources' },
+                { label: 'Family Guide', path: '/resources' },
                 { label: 'Client Stories', path: '/testimonials' },
                 { label: 'Careers', path: '/careers' },
                 { label: 'Contact Us', path: '/contact' },
@@ -103,35 +106,31 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
 
           <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-[13px] font-semibold text-[#F5B841]">Resources &amp; Portals</h3>
+            <h3 className="text-[13px] font-semibold text-[#F5B841]">For Our Staff</h3>
             <ul className="space-y-2.5 text-[14px] text-white/80">
-              <li>
-                <a href={REAL_LINKS.cprCalendar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
-                  <span>CPR Course Calendar</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                </a>
-              </li>
+              {CPR_CLASSES_ENABLED && (
+                <li>
+                  <a href={REAL_LINKS.cprCalendar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
+                    <span>CPR Course Calendar</span>
+                    <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
+                  </a>
+                </li>
+              )}
               <li>
                 <a href={REAL_LINKS.ceuChoice} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
                   <span>CEU Choice</span>
                   <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
                 </a>
               </li>
-              <li>
-                <a href={REAL_LINKS.weeklyForm} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
-                  <span>Employee Weekly Form</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                </a>
-              </li>
-              {EXTERNAL_RESOURCES.slice(0, 3).map((res) => (
-                <li key={res.url}>
+              {EMPLOYEE_FORMS.map((form) => (
+                <li key={form.url}>
                   <a
-                    href={res.url}
+                    href={form.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light"
                   >
-                    <span>{res.name}</span>
+                    <span>Weekly Form: {form.counties}</span>
                     <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
                   </a>
                 </li>
@@ -160,8 +159,8 @@ export function Footer({ onNavigate }: FooterProps) {
               <div className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[#A9C4BD] mt-0.5 shrink-0" />
                 <div className="font-mono text-[13px] space-y-0.5">
-                  <p>Main: <a href={SITE_INFO.phoneHref} className="hover:text-white focus-light">{SITE_INFO.phone}</a></p>
-                  <p>After Hours: <a href={SITE_INFO.afterHoursHref} className="hover:text-white focus-light">{SITE_INFO.afterHoursPhone}</a></p>
+                  <p>Phone: <a href={SITE_INFO.phoneHref} className="hover:text-white focus-light">{SITE_INFO.phone}</a></p>
+                  <p>Fax: {SITE_INFO.fax}</p>
                 </div>
               </div>
               <div className="flex items-start gap-2.5">
@@ -180,7 +179,7 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright, Social Links & Licensure */}
+        {/* Bottom Copyright, Social Links & Accreditation */}
         <div className="pt-8 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[13px] text-white/65">
           <p>© {new Date().getFullYear()} {SITE_INFO.name} All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
@@ -198,9 +197,9 @@ export function Footer({ onNavigate }: FooterProps) {
             ))}
           </div>
           <p className="font-mono text-[12px] flex flex-wrap items-center gap-x-3 gap-y-1">
-            <span>{SITE_INFO.licenseAhca}</span>
+            <span>{SITE_INFO.accreditation}</span>
             <span aria-hidden="true">·</span>
-            <span>{SITE_INFO.medicareCcn}</span>
+            <span>{SITE_INFO.medicareStatus}</span>
           </p>
         </div>
       </div>

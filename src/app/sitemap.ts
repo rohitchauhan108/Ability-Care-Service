@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next';
-import { SERVICES } from '../data/siteData';
+import { CPR_CLASSES_ENABLED, SERVICES } from '../data/siteData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.APP_URL || process.env.NEXT_PUBLIC_SITE_URL || 'https://abilitycareservices.com';
@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/about',
     '/mission',
     '/services',
-    '/cpr-information',
+    ...(CPR_CLASSES_ENABLED ? ['/cpr-information'] : []),
     '/faqs',
     '/enrollment',
     '/careers',

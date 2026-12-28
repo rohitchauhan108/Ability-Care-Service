@@ -42,11 +42,17 @@ export interface CprCourse {
 }
 
 export interface ExternalResource {
-  group: 'families' | 'organizations';
   name: string;
   url: string;
   description: string;
 }
+
+/**
+ * AHA BLS & CPR classes are paused at the client's request.
+ * Set to `true` to bring back every CPR mention: the /cpr-information page,
+ * menu links, home page section, FAQs, form option, sitemap entry and SEO text.
+ */
+export const CPR_CLASSES_ENABLED: boolean = false;
 
 export const IMAGES = {
   logo: '/src/assets/images/ability_care_logo.png',
@@ -70,8 +76,7 @@ export const SITE_INFO = {
   logoSlogan: 'Finding the "ability" in disability',
   phone: '352-227-1411',
   phoneHref: 'tel:+13522271411',
-  afterHoursPhone: '407-729-8600',
-  afterHoursHref: 'tel:+14077298600',
+  fax: '352-988-6464',
   email: 'administrator@abilitycareservices.com',
   emailHref: 'mailto:administrator@abilitycareservices.com',
   addressLine1: '635 W. Highway 50, Suite E',
@@ -81,8 +86,8 @@ export const SITE_INFO = {
     'https://www.google.com/maps/search/?api=1&query=635+W+Highway+50+Suite+E+Clermont+FL+34711',
   hoursWeekday: 'Mon – Fri: 9am – 5pm',
   hoursWeekend: 'Sat & Sun: Closed',
-  licenseAhca: 'AHCA #299994760',
-  medicareCcn: 'Medicare CCN 687226',
+  accreditation: 'ACHC Accredited',
+  medicareStatus: 'Medicare-Certified',
   counties: ['Lake County', 'Sumter County', 'Hernando County', 'Citrus County'],
   missionStatement:
     'We strive to provide a comprehensive brand of care that radiates throughout the entire home, giving hope and touching the lives of those we serve—preserving dignity, independence, and quality of life.',
@@ -437,59 +442,19 @@ export const CPR_COURSES: CprCourse[] = [
 
 export const EXTERNAL_RESOURCES: ExternalResource[] = [
   {
-    group: 'families',
+    name: 'Medicare: home health coverage',
+    url: 'https://www.medicare.gov/coverage/home-health-services',
+    description: 'The official rules on coverage, cost, and who qualifies.',
+  },
+  {
     name: "Alzheimer's Association",
     url: 'https://www.alz.org/',
     description: 'Dementia care guidance and caregiver support.',
   },
   {
-    group: 'families',
-    name: 'Medicare.gov',
-    url: 'https://www.medicare.gov/',
-    description: 'Official home health coverage information.',
-  },
-  {
-    group: 'families',
     name: 'Caregiving.com',
     url: 'https://www.caregiving.com/',
     description: 'Practical support for family caregivers.',
-  },
-  {
-    group: 'organizations',
-    name: 'National Institutes of Health',
-    url: 'https://www.nih.gov/health-information',
-    description: 'Evidence-based health information.',
-  },
-  {
-    group: 'organizations',
-    name: 'American Public Health Association',
-    url: 'https://www.apha.org/',
-    description: 'Public health news, topics, and advocacy.',
-  },
-  {
-    group: 'organizations',
-    name: 'Home Care Association of America',
-    url: 'https://www.hcaoa.org/',
-    description: 'National home care standards and education.',
-  },
-  {
-    group: 'organizations',
-    name: 'Pleural Mesothelioma',
-    url: 'https://www.pleuralmesothelioma.com/cancer/',
-    description: 'Information about pleural mesothelioma cancer.',
-  },
-];
-
-export const RESOURCE_GROUPS: { id: ExternalResource['group']; title: string; intro: string }[] = [
-  {
-    id: 'families',
-    title: 'For families & caregivers',
-    intro: 'Coverage details and day-to-day support for the people you care for.',
-  },
-  {
-    id: 'organizations',
-    title: 'Health organizations',
-    intro: 'Health information and national organizations worth knowing.',
   },
 ];
 
@@ -550,6 +515,8 @@ export const GALLERY_STRIP = [
   { src: IMAGES.occupationalTherapy, alt: 'Occupational therapist helping an older woman pour tea' },
   { src: IMAGES.speechTherapy, alt: 'Speech therapist working with a senior gentleman' },
   { src: IMAGES.homemakerClean, alt: 'Homemaker folding fresh linens in a sunlit home' },
-  { src: IMAGES.cprTraining, alt: 'Certified instructor leading hands-on AHA CPR class' },
+  ...(CPR_CLASSES_ENABLED
+    ? [{ src: IMAGES.cprTraining, alt: 'Certified instructor leading hands-on AHA CPR class' }]
+    : []),
   { src: IMAGES.careersCareTeam, alt: 'Ability Care multidisciplinary team collaborating' },
 ];

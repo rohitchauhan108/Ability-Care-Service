@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Minus, Phone, Plus } from 'lucide-react';
-import { IMAGES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, IMAGES, SITE_INFO } from '../../data/siteData';
 import { MotionImage } from '../ui/MotionImage';
 import {
   AmbientAurora,
@@ -26,7 +26,7 @@ interface FaqItem {
   answer: string;
 }
 
-const FAQS: FaqItem[] = [
+const ALL_FAQS: FaqItem[] = [
   {
     id: 'counties',
     category: 'getting-started',
@@ -39,9 +39,9 @@ const FAQS: FaqItem[] = [
     id: 'medicare',
     category: 'home-health',
     categoryLabel: 'Home Health',
-    question: 'Is Ability Care Services Medicare-certified?',
+    question: 'Is Ability Care Services Medicare-certified and accredited?',
     answer:
-      `Yes. We are a Medicare-certified home health provider (${SITE_INFO.medicareCcn}) and licensed in Florida (${SITE_INFO.licenseAhca}).`,
+      'Yes. We are a Medicare-certified home health provider, accredited by the Accreditation Commission for Health Care (ACHC) and licensed in Florida.',
   },
   {
     id: 'referral',
@@ -81,7 +81,7 @@ const FAQS: FaqItem[] = [
     categoryLabel: 'Getting Started',
     question: 'What if I have an urgent question outside office hours?',
     answer:
-      `Our main office is open ${SITE_INFO.hoursWeekday} (${SITE_INFO.phone}). For urgent needs outside business hours, call our dedicated after-hours line at ${SITE_INFO.afterHoursPhone}. Always dial 911 for medical emergencies.`,
+      `Our main office is open ${SITE_INFO.hoursWeekday} (${SITE_INFO.phone}). For urgent needs outside business hours, call the same number. Always dial 911 for medical emergencies.`,
   },
   {
     id: 'cpr-location',
@@ -117,12 +117,14 @@ const FAQS: FaqItem[] = [
   },
 ];
 
+const FAQS = ALL_FAQS.filter((f) => CPR_CLASSES_ENABLED || f.category !== 'cpr');
+
 const CATEGORIES: { id: FaqCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'getting-started', label: 'Getting Started' },
   { id: 'home-health', label: 'Home Health' },
   { id: 'home-care', label: 'Home Care' },
-  { id: 'cpr', label: 'CPR Classes' },
+  ...(CPR_CLASSES_ENABLED ? [{ id: 'cpr' as const, label: 'CPR Classes' }] : []),
 ];
 
 export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -153,7 +155,9 @@ export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void })
             />
             <SectionReveal immediate variant="blur" delay={0.14}>
               <p className="text-[17px] leading-[1.6] text-white/80 max-w-[48ch]">
-                Quick answers on Medicare home health, companion visits, referrals, and AHA CPR classes.
+                {CPR_CLASSES_ENABLED
+                  ? 'Quick answers on Medicare home health, companion visits, referrals, and AHA CPR classes.'
+                  : 'Quick answers on Medicare home health, companion visits, and referrals.'}
               </p>
             </SectionReveal>
           </div>

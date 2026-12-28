@@ -13,10 +13,7 @@ import {
   Phone,
 } from 'lucide-react';
 import {
-  CPR_COURSES,
-  EMPLOYEE_FORMS,
   ENROLLMENT_STEPS,
-  EXTERNAL_RESOURCES,
   FEEDBACK_THEMES,
   HOME_CARE_COMPENSATION,
   HOME_CARE_POSITIONS,
@@ -25,7 +22,6 @@ import {
   IMAGES,
   PHILOSOPHY_PILLARS,
   REAL_LINKS,
-  RESOURCE_GROUPS,
   SERVICES,
   SITE_INFO,
   SOCIAL_LINKS,
@@ -51,7 +47,7 @@ interface NavProps {
 }
 
 /** Rich Patterned Hero Header used across every internal page */
-function PatternedHero({
+export function PatternedHero({
   eyebrow,
   title,
   accent,
@@ -137,9 +133,9 @@ export function AboutPage({ onNavigate }: NavProps) {
               Every nurse, therapist, aide, and companion completes thorough background checks, licensing verification, and ongoing hands-on training.
             </p>
             <div className="flex flex-wrap gap-6 pt-3 border-t border-[#E4ECEA] font-mono text-[13px] text-[#17433B]">
-              <span>{SITE_INFO.licenseAhca}</span>
+              <span>{SITE_INFO.accreditation}</span>
               <span>·</span>
-              <span>{SITE_INFO.medicareCcn}</span>
+              <span>{SITE_INFO.medicareStatus}</span>
             </div>
             <button
               type="button"
@@ -379,75 +375,6 @@ export function ServiceDetailPage({ slug, onNavigate }: { slug: string } & NavPr
 }
 
 /* ------------------------------------------------------------
-   AHA CPR INFORMATION PAGE
------------------------------------------------------------- */
-export function CprPage() {
-  return (
-    <div className="bg-white">
-      <PatternedHero
-        eyebrow="AHA Training Site"
-        title="BLS & CPR"
-        accent="Certification."
-        subtitle="Hands-on classes at our Clermont office—or on-site at your facility."
-        image={IMAGES.cprTraining}
-      />
-
-      <section className="py-20 section-pattern-mist">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-14">
-          <div className="grid lg:grid-cols-3 gap-8">
-            {CPR_COURSES.map((c) => (
-              <div key={c.id} className="bg-white rounded-[24px] p-8 shadow-sm space-y-3 border border-[#DCEBE6]">
-                <p className="font-mono text-[12px] font-bold text-[#D62828]">
-                  {c.number} · {c.duration}
-                </p>
-                <h2 className="font-display text-[24px] font-bold text-[#0E1F1C]">{c.title}</h2>
-                <p className="text-[15px] text-[#405551]">{c.description}</p>
-                <p className="text-[13px] text-[#5C726D] pt-2 border-t border-[#E4ECEA]">{c.audience}</p>
-              </div>
-            ))}
-          </div>
-
-          <div className="bg-white rounded-[28px] p-8 sm:p-12 grid lg:grid-cols-12 gap-10 items-start shadow-md">
-            <div className="lg:col-span-5 space-y-4">
-              <h3 className="font-display text-[30px] font-bold text-[#0E1F1C]">Register for a class</h3>
-              <p className="text-[15px] text-[#405551]">
-                Need a class within 24 hours? Call{' '}
-                <a href={SITE_INFO.phoneHref} className="font-mono font-bold text-[#17433B] underline">
-                  {SITE_INFO.phone}
-                </a>.
-              </p>
-              <div className="flex flex-col gap-2.5 pt-1">
-                <a
-                  href={REAL_LINKS.cprCalendar}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action-link text-[14px] text-[#17433B]"
-                >
-                  <span>Official Course Calendar &amp; Register</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-                <a
-                  href={REAL_LINKS.locationPage}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="action-link text-[14px] text-[#17433B]"
-                >
-                  <span>Directions to Clermont training site</span>
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
-            <div className="lg:col-span-7">
-              <InquiryForm variant="contact" defaultService="AHA CPR / BLS Classes" />
-            </div>
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------
    ENROLLMENT PAGE
 ------------------------------------------------------------ */
 export function EnrollmentPage() {
@@ -592,10 +519,8 @@ export function CareersPage() {
                       </a>
                     </p>
                     <p>
-                      After Hours:{' '}
-                      <a href={SITE_INFO.afterHoursHref} className="font-bold text-[#0E1F1C] hover:text-[#17433B]">
-                        {SITE_INFO.afterHoursPhone}
-                      </a>
+                      Fax:{' '}
+                      <span className="font-bold text-[#0E1F1C]">{SITE_INFO.fax}</span>
                     </p>
                   </div>
                   <div className="pt-2 border-t border-[#E4ECEA]">
@@ -754,124 +679,9 @@ export function CareersPage() {
 }
 
 /* ------------------------------------------------------------
-   RESOURCES & SURVEY PAGE
------------------------------------------------------------- */
-export function ResourcesPage() {
-  const [sent, setSent] = useState(false);
-
-  return (
-    <div className="bg-white">
-      <PatternedHero
-        eyebrow="Resources"
-        title="Helpful Links &"
-        accent="Family Support."
-        subtitle="Trusted health organizations, caregiver support, and forms for our team, all in one place."
-        image={IMAGES.storyHealingHome}
-      />
-
-      <section className="py-20 lg:py-24 bg-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-16 lg:space-y-20">
-          {RESOURCE_GROUPS.map((group) => (
-            <div key={group.id} className="grid lg:grid-cols-12 gap-6 lg:gap-12">
-              <div className="lg:col-span-4">
-                <SectionReveal variant="left">
-                  <h2 className="font-display text-[30px] sm:text-[36px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#0E1F1C] text-balance">
-                    {group.title}
-                  </h2>
-                  <p className="mt-3 text-[16px] leading-[1.6] text-[#405551] max-w-[38ch]">{group.intro}</p>
-                </SectionReveal>
-              </div>
-              <ul className="lg:col-span-8 border-t border-[#CBDCD7]">
-                {EXTERNAL_RESOURCES.filter((res) => res.group === group.id).map((res) => (
-                  <li key={res.url} className="border-b border-[#CBDCD7]">
-                    <a
-                      href={res.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group flex items-center justify-between gap-5 py-5 sm:px-4 rounded-lg hover:bg-[#EEF5F3] transition-colors"
-                    >
-                      <span className="min-w-0">
-                        <span className="block font-display text-[20px] sm:text-[22px] font-bold text-[#0E1F1C] group-hover:text-[#2A6E61] transition-colors">
-                          {res.name}
-                        </span>
-                        <span className="block mt-1 text-[16px] text-[#405551]">{res.description}</span>
-                        <span className="block mt-1 text-[14px] font-semibold text-[#2A6E61]">
-                          {new URL(res.url).hostname.replace(/^www\./, '')}
-                        </span>
-                      </span>
-                      <span className="inline-flex items-center justify-center w-11 h-11 rounded-full bg-[#EEF5F3] text-[#17433B] shrink-0 group-hover:bg-[#17433B] group-hover:text-white transition-colors">
-                        <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                        <span className="sr-only">(opens in a new tab)</span>
-                      </span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="pb-20 lg:pb-24 bg-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="hero-teal-canvas rounded-[28px] text-white p-8 sm:p-12 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-4">
-              <SectionLabel tone="dark">For Our Employees</SectionLabel>
-              <h2 className="font-display text-[30px] sm:text-[36px] font-extrabold leading-[1.08]">Weekly forms</h2>
-              <p className="text-[16px] leading-[1.6] text-white/80 max-w-[42ch]">
-                Choose the form for the county you work in. You&rsquo;ll need your access code.
-              </p>
-            </div>
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
-              {EMPLOYEE_FORMS.map((form) => (
-                <a
-                  key={form.url}
-                  href={form.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-4 rounded-2xl bg-white p-6 text-[#0E1F1C] hover:bg-[#FDF0D0] transition-colors"
-                >
-                  <span>
-                    <span className="block text-[14px] font-semibold text-[#2A6E61]">Employee Weekly Form</span>
-                    <span className="block mt-1 font-display text-[20px] font-bold leading-snug">{form.counties}</span>
-                  </span>
-                  <ExternalLink className="w-5 h-5 text-[#2A6E61] shrink-0" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 section-pattern-mist">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="max-w-[760px] mx-auto bg-white rounded-[28px] p-8 sm:p-10 shadow-md space-y-5">
-            <h2 className="font-display text-[28px] font-bold text-[#0E1F1C]">Client Satisfaction Survey</h2>
-            {sent ? (
-              <p className="text-[15px] font-semibold text-[#17433B]" role="status">
-                Thank you for your feedback!
-              </p>
-            ) : (
-              <form onSubmit={(e) => { e.preventDefault(); setSent(true); }} className="space-y-4">
-                <textarea required rows={3} placeholder="Share what went well or how we can improve..." className="w-full rounded-xl border border-[#CBDCD7] px-4 py-3 outline-none focus:border-[#17433B] resize-none" />
-                <button type="submit" className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] cursor-pointer">
-                  <span>Submit Feedback</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------
    TESTIMONIALS PAGE
 ------------------------------------------------------------ */
-export function TestimonialsPage({ onNavigate }: NavProps) {
+export function TestimonialsPage() {
   return (
     <div className="bg-white">
       <PatternedHero
@@ -893,14 +703,13 @@ export function TestimonialsPage({ onNavigate }: NavProps) {
               </blockquote>
             </StaggerItem>
           ))}
-          <button
-            type="button"
-            onClick={() => onNavigate('/resources')}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] cursor-pointer"
+          <a
+            href={`${SITE_INFO.emailHref}?subject=${encodeURIComponent('Feedback about my care')}`}
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61]"
           >
-            <span>Share Your Experience</span>
+            <span>Email Your Feedback</span>
             <ArrowRight className="w-4 h-4" />
-          </button>
+          </a>
         </StaggerGroup>
       </section>
     </div>
@@ -930,7 +739,8 @@ export function ContactPage() {
                 <Phone className="w-5 h-5 text-[#F5B841] mt-0.5" />
                 <div>
                   <a href={SITE_INFO.phoneHref} className="font-mono font-bold block">{SITE_INFO.phone}</a>
-                  <p className="text-[13px] text-white/75 font-mono">After hours: {SITE_INFO.afterHoursPhone}</p>
+                  <p className="text-[13px] text-white/75 font-mono">Same number after hours</p>
+                  <p className="text-[13px] text-white/75 font-mono">Fax: {SITE_INFO.fax}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { ClientShell } from '../components/ClientShell';
-import { SITE_INFO } from '../data/siteData';
+import { CPR_CLASSES_ENABLED, SITE_INFO } from '../data/siteData';
 
 const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
@@ -36,11 +36,15 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Ability Care Services — Home Health, Companionship & CPR in Clermont, FL',
+    default: CPR_CLASSES_ENABLED
+      ? 'Ability Care Services — Home Health, Companionship & CPR in Clermont, FL'
+      : 'Ability Care Services — Home Health & Companionship in Clermont, FL',
     template: '%s | Ability Care Services',
   },
   description:
-    'Medicare-certified home health, personal care, and AHA BLS CPR training in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.',
+    CPR_CLASSES_ENABLED
+      ? 'Medicare-certified home health, personal care, and AHA BLS CPR training in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.'
+      : 'Medicare-certified home health, personal care, and companion care in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.',
   keywords: [
     'home health care Clermont FL',
     'Ability Care Services',
@@ -48,7 +52,7 @@ export const metadata: Metadata = {
     'skilled nursing Lake County FL',
     'physical therapy at home Clermont',
     'companion care Sumter Hernando Citrus',
-    'AHA BLS CPR classes Clermont FL',
+    ...(CPR_CLASSES_ENABLED ? ['AHA BLS CPR classes Clermont FL'] : []),
   ],
   authors: [{ name: SITE_INFO.name }],
   openGraph: {
@@ -58,7 +62,9 @@ export const metadata: Metadata = {
     siteName: SITE_INFO.name,
     title: 'Ability Care Services — Finding the Ability in Every Day',
     description:
-      'Skilled nursing, physical, occupational & speech therapy, aides, companion care, and CPR classes across Central Florida.',
+      CPR_CLASSES_ENABLED
+        ? 'Skilled nursing, physical, occupational & speech therapy, aides, companion care, and CPR classes across Central Florida.'
+        : 'Skilled nursing, physical, occupational & speech therapy, aides, and companion care across Central Florida.',
     images: [
       {
         url: '/src/assets/images/hero_ability_movement_1798265463809.jpg',
@@ -70,9 +76,13 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ability Care Services — Home Health, Companionship & CPR in Clermont, FL',
+    title: CPR_CLASSES_ENABLED
+      ? 'Ability Care Services — Home Health, Companionship & CPR in Clermont, FL'
+      : 'Ability Care Services — Home Health & Companionship in Clermont, FL',
     description:
-      'Medicare-certified home health, personal care, and AHA BLS CPR training across Lake, Sumter, Hernando, and Citrus counties.',
+      CPR_CLASSES_ENABLED
+        ? 'Medicare-certified home health, personal care, and AHA BLS CPR training across Lake, Sumter, Hernando, and Citrus counties.'
+        : 'Medicare-certified home health, personal care, and companion care across Lake, Sumter, Hernando, and Citrus counties.',
     images: ['/src/assets/images/hero_ability_movement_1798265463809.jpg'],
   },
   robots: {
@@ -98,6 +108,7 @@ const medicalBusinessJsonLd = {
   slogan: SITE_INFO.logoSlogan,
   url: siteUrl,
   telephone: '+1-352-227-1411',
+  faxNumber: '+1-352-988-6464',
   email: SITE_INFO.email,
   logo: `${siteUrl}${SITE_INFO.logo}`,
   image: `${siteUrl}/src/assets/images/hero_ability_movement_1798265463809.jpg`,
@@ -123,6 +134,11 @@ const medicalBusinessJsonLd = {
     { '@type': 'AdministrativeArea', name: 'Hernando County, FL' },
     { '@type': 'AdministrativeArea', name: 'Citrus County, FL' },
   ],
+  hasCredential: {
+    '@type': 'EducationalOccupationalCredential',
+    credentialCategory: 'accreditation',
+    recognizedBy: { '@type': 'Organization', name: 'Accreditation Commission for Health Care (ACHC)' },
+  },
   medicalSpecialty: [
     'Nursing',
     'PhysicalTherapy',

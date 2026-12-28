@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Check, ArrowRight } from 'lucide-react';
-import { SERVICES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, SERVICES, SITE_INFO } from '../../data/siteData';
 
 export interface FormValues {
   name: string;
@@ -161,7 +161,7 @@ export function InquiryForm({ variant = 'contact', defaultService = '' }: Inquir
           >
             <option value="General Care Inquiry">General Care Inquiry</option>
             <option value="Physician / Client Referral">Physician / Client Referral</option>
-            <option value="AHA CPR / BLS Classes">AHA CPR / BLS Classes</option>
+            {CPR_CLASSES_ENABLED && <option value="AHA CPR / BLS Classes">AHA CPR / BLS Classes</option>}
             {SERVICES.map((s) => (
               <option key={s.slug} value={s.title}>
                 {s.title}

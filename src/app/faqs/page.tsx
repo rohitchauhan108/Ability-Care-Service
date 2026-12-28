@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import { FaqsView } from '../../components/PageViews';
-import { SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED } from '../../data/siteData';
 
 export const metadata: Metadata = {
-  title: 'Frequently Asked Questions — Home Health, Home Care & CPR',
+  title: CPR_CLASSES_ENABLED
+    ? 'Frequently Asked Questions — Home Health, Home Care & CPR'
+    : 'Frequently Asked Questions — Home Health & Home Care',
   description:
-    'Answers about Medicare-certified home health, companion care, doctor referrals, background screening, service counties, and AHA CPR classes.',
+    CPR_CLASSES_ENABLED
+      ? 'Answers about Medicare-certified home health, companion care, doctor referrals, background screening, service counties, and AHA CPR classes.'
+      : 'Answers about Medicare-certified home health, companion care, doctor referrals, background screening, and service counties.',
   alternates: { canonical: '/faqs' },
 };
 
@@ -23,10 +27,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'Is Ability Care Services Medicare-certified?',
+      name: 'Is Ability Care Services Medicare-certified and accredited?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: `Yes. We are a Medicare-certified home health provider (${SITE_INFO.medicareCcn}) and licensed in Florida (${SITE_INFO.licenseAhca}).`,
+        text: 'Yes. We are a Medicare-certified home health provider, accredited by the Accreditation Commission for Health Care (ACHC) and licensed in Florida.',
       },
     },
     {
@@ -37,14 +41,18 @@ const faqJsonLd = {
         text: 'Skilled nursing, physical therapy, occupational therapy, speech therapy, and home health aide services typically require a physician order. Non-medical companion, homemaker, and appointment support can be arranged directly.',
       },
     },
-    {
-      '@type': 'Question',
-      name: 'Where are AHA BLS & CPR classes held?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'We hold classes at our Clermont training site (635 W. Highway 50, Suite E)—or our instructors can come directly to your facility or group.',
-      },
-    },
+    ...(CPR_CLASSES_ENABLED
+      ? [
+          {
+            '@type': 'Question',
+            name: 'Where are AHA BLS & CPR classes held?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We hold classes at our Clermont training site (635 W. Highway 50, Suite E)—or our instructors can come directly to your facility or group.',
+            },
+          },
+        ]
+      : []),
   ],
 };
 

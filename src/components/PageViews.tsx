@@ -7,15 +7,15 @@ import {
   AboutPage,
   CareersPage,
   ContactPage,
-  CprPage,
   EnrollmentPage,
   MissionPage,
-  ResourcesPage,
   ServiceDetailPage,
   ServicesDirectoryPage,
   TestimonialsPage,
 } from './pages/InternalPages';
+import { CprPage } from './pages/CprPage';
 import { FaqsPage } from './pages/FaqsPage';
+import { ResourcesPage } from './pages/ResourcesPage';
 
 function useNavigate() {
   const router = useRouter();
@@ -71,12 +71,12 @@ export function CareersView() {
 }
 
 export function ResourcesView() {
-  return <ResourcesPage />;
+  const onNavigate = useNavigate();
+  return <ResourcesPage onNavigate={onNavigate} />;
 }
 
 export function TestimonialsView() {
-  const onNavigate = useNavigate();
-  return <TestimonialsPage onNavigate={onNavigate} />;
+  return <TestimonialsPage />;
 }
 
 export function ContactView() {
