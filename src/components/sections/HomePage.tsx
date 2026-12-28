@@ -17,6 +17,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import {
+  CPR_CLASSES_ENABLED,
   CPR_COURSES,
   ENROLLMENT_STEPS,
   FEEDBACK_THEMES,
@@ -67,7 +68,7 @@ const RIBBON_ITEMS = [
   'Companion Services',
   'Homemaker Services',
   'Appointment Companion',
-  'AHA BLS & CPR Training',
+  ...(CPR_CLASSES_ENABLED ? ['AHA BLS & CPR Training'] : []),
 ];
 
 const COUNTY_COORDS: Record<string, { cx: number; cy: number; labelX: number; labelY: number }> = {
@@ -160,21 +161,23 @@ export function HomePage({ onNavigate }: HomePageProps) {
       });
 
       // Full-bleed CPR photo zoom scrub
-      gsap.fromTo(
-        '.cpr-parallax-bg',
-        { scale: 1.14, yPercent: -5 },
-        {
-          scale: 1.0,
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: '#cpr',
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: true,
-          },
-        }
-      );
+      if (CPR_CLASSES_ENABLED) {
+        gsap.fromTo(
+          '.cpr-parallax-bg',
+          { scale: 1.14, yPercent: -5 },
+          {
+            scale: 1.0,
+            yPercent: 5,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#cpr',
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: true,
+            },
+          }
+        );
+      }
 
       // Word-by-word scroll-scrubbed Mission illumination
       gsap.fromTo(
@@ -230,7 +233,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
               />
 
               <p className="hero-stagger text-[17px] leading-[1.6] text-white/82 max-w-[42ch]">
-                Medicare-certified nursing, therapy, personal care &amp; CPR classes across Central Florida.
+                {CPR_CLASSES_ENABLED
+                  ? 'Medicare-certified nursing, therapy, personal care & CPR classes across Central Florida.'
+                  : 'Medicare-certified nursing, therapy & personal care across Central Florida.'}
               </p>
 
               <div className="hero-stagger pt-2 flex flex-wrap items-center gap-4">
@@ -259,7 +264,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               <div className="hero-stagger pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/75">
                 <span className="inline-flex items-center gap-1.5">
                   <ShieldCheck className="w-4 h-4 text-[#F5B841]" />
-                  <span>{SITE_INFO.medicareCcn}</span>
+                  <span>{SITE_INFO.accreditation}</span>
                 </span>
                 <span aria-hidden="true" className="text-white/30">·</span>
                 <span>Lake, Sumter, Hernando &amp; Citrus</span>
@@ -309,7 +314,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 className="hidden sm:flex items-center gap-2.5 absolute -top-5 right-5 z-20 bg-white text-[#0D2924] rounded-full px-4 py-2.5 shadow-xl text-[12px] font-bold"
               >
                 <HeartPulse className="w-4 h-4 text-[#D62828]" />
-                <span>In-Home Care &amp; CPR Training</span>
+                <span>{CPR_CLASSES_ENABLED ? 'In-Home Care & CPR Training' : 'Medicare-Certified In-Home Care'}</span>
               </motion.div>
             </div>
           </div>
@@ -829,99 +834,101 @@ export function HomePage({ onNavigate }: HomePageProps) {
       {/* ------------------------------------------------------------
           07. FULL-BLEED PARALLAX CPR SPOTLIGHT + INTERACTIVE COURSE PREVIEW
       ------------------------------------------------------------ */}
-      <section id="cpr" className="relative py-24 lg:py-32 text-white overflow-hidden">
-        <img
-          src={IMAGES.cprTraining}
-          alt="AHA BLS CPR instructor leading hands-on training in a bright studio"
-          className="cpr-parallax-bg absolute inset-0 w-full h-full object-cover"
-        />
-        <div
-          className="absolute inset-0 bg-gradient-to-r from-[#0D2924]/95 via-[#0D2924]/84 to-[#0D2924]/48"
-          aria-hidden="true"
-        />
+      {CPR_CLASSES_ENABLED && (
+        <section id="cpr" className="relative py-24 lg:py-32 text-white overflow-hidden">
+          <img
+            src={IMAGES.cprTraining}
+            alt="AHA BLS CPR instructor leading hands-on training in a bright studio"
+            className="cpr-parallax-bg absolute inset-0 w-full h-full object-cover"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-r from-[#0D2924]/95 via-[#0D2924]/84 to-[#0D2924]/48"
+            aria-hidden="true"
+          />
 
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <SectionReveal variant="left">
-              <SectionLabel tone="dark" icon={<HeartPulse className="w-5 h-5 shrink-0" />}>
-                AHA BLS &amp; CPR Certification
-              </SectionLabel>
-            </SectionReveal>
-            <MaskedHeadline
-              as="h2"
-              text="CPR classes at our site—or"
-              accent="we come to you."
-              className="font-display text-[clamp(2.3rem,4.4vw,3.7rem)] font-extrabold leading-[1.04] tracking-[-0.03em]"
-            />
+          <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-6 space-y-6">
+              <SectionReveal variant="left">
+                <SectionLabel tone="dark" icon={<HeartPulse className="w-5 h-5 shrink-0" />}>
+                  AHA BLS &amp; CPR Certification
+                </SectionLabel>
+              </SectionReveal>
+              <MaskedHeadline
+                as="h2"
+                text="CPR classes at our site—or"
+                accent="we come to you."
+                className="font-display text-[clamp(2.3rem,4.4vw,3.7rem)] font-extrabold leading-[1.04] tracking-[-0.03em]"
+              />
 
-            <div className="flex flex-wrap gap-2.5 pt-1" role="tablist" aria-label="Preview CPR courses">
-              {CPR_COURSES.map((c) => {
-                const active = c.id === activeCprId;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setActiveCprId(c.id)}
-                    className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer border ${
-                      active
-                        ? 'bg-[#F5B841] text-[#0D2924] border-[#F5B841]'
-                        : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
-                    }`}
+              <div className="flex flex-wrap gap-2.5 pt-1" role="tablist" aria-label="Preview CPR courses">
+                {CPR_COURSES.map((c) => {
+                  const active = c.id === activeCprId;
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveCprId(c.id)}
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer border ${
+                        active
+                          ? 'bg-[#F5B841] text-[#0D2924] border-[#F5B841]'
+                          : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
+                      }`}
+                    >
+                      <span className="font-mono text-[11px]">{c.number}</span>
+                      <span>{c.title}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="pt-2">
+                <MagneticWrap>
+                  <a
+                    href="/cpr-information"
+                    onClick={nav('/cpr-information')}
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[14px] font-bold hover:bg-[#F5B841] transition-colors"
                   >
-                    <span className="font-mono text-[11px]">{c.number}</span>
-                    <span>{c.title}</span>
-                  </button>
-                );
-              })}
+                    <span>Explore CPR Classes</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                </MagneticWrap>
+              </div>
             </div>
 
-            <div className="pt-2">
-              <MagneticWrap>
-                <a
-                  href="/cpr-information"
-                  onClick={nav('/cpr-information')}
-                  className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[14px] font-bold hover:bg-[#F5B841] transition-colors"
+            <SectionReveal variant="right" className="lg:col-span-6">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={selectedCpr.id}
+                  initial={{ opacity: 0, y: 16, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -12, scale: 0.98 }}
+                  transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
+                  className="rounded-[26px] bg-white/10 backdrop-blur-md border border-white/20 p-7 sm:p-8 space-y-4 shadow-2xl"
                 >
-                  <span>Explore CPR Classes</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </MagneticWrap>
-            </div>
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono text-[#F5B841]">
+                    <span>Course {selectedCpr.number}</span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span>{selectedCpr.duration} · {selectedCpr.format}</span>
+                    </span>
+                  </div>
+                  <h3 className="font-display text-[26px] sm:text-[30px] font-bold text-white leading-tight">
+                    {selectedCpr.title}
+                  </h3>
+                  <p className="text-[15px] leading-[1.65] text-white/85">
+                    {selectedCpr.description}
+                  </p>
+                  <p className="text-[13px] text-white/75 pt-3 border-t border-white/15">
+                    <strong className="text-[#F5B841]">Ideal for:</strong> {selectedCpr.audience}
+                  </p>
+                </motion.div>
+              </AnimatePresence>
+            </SectionReveal>
           </div>
-
-          <SectionReveal variant="right" className="lg:col-span-6">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedCpr.id}
-                initial={{ opacity: 0, y: 16, scale: 0.98 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -12, scale: 0.98 }}
-                transition={{ duration: 0.3, ease: EDITORIAL_EASE }}
-                className="rounded-[26px] bg-white/10 backdrop-blur-md border border-white/20 p-7 sm:p-8 space-y-4 shadow-2xl"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[12px] font-mono text-[#F5B841]">
-                  <span>Course {selectedCpr.number}</span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5" />
-                    <span>{selectedCpr.duration} · {selectedCpr.format}</span>
-                  </span>
-                </div>
-                <h3 className="font-display text-[26px] sm:text-[30px] font-bold text-white leading-tight">
-                  {selectedCpr.title}
-                </h3>
-                <p className="text-[15px] leading-[1.65] text-white/85">
-                  {selectedCpr.description}
-                </p>
-                <p className="text-[13px] text-white/75 pt-3 border-t border-white/15">
-                  <strong className="text-[#F5B841]">Ideal for:</strong> {selectedCpr.audience}
-                </p>
-              </motion.div>
-            </AnimatePresence>
-          </SectionReveal>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ------------------------------------------------------------
           08. SCROLL-ILLUMINATED MISSION QUOTE BAND
@@ -1091,7 +1098,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <span>{SITE_INFO.phone}</span>
                 </a>
                 <p className="text-[13px] text-white/70 pl-7 font-mono">
-                  After hours: {SITE_INFO.afterHoursPhone}
+                  Same number after hours
+                  <br />
+                  Fax: {SITE_INFO.fax}
                 </p>
                 <a href={SITE_INFO.emailHref} className="flex items-center gap-3 hover:text-[#F5B841] transition-colors break-all">
                   <Mail className="w-4 h-4 text-[#F5B841] shrink-0" />

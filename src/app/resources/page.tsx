@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import { ResourcesView } from '../../components/PageViews';
 
 export const metadata: Metadata = {
-  title: 'Home Health Care Resources',
+  title: 'Family Guide to Home Health & Home Care',
   description:
-    'Medicare guidance, caregiver support, trusted health organizations, and employee forms from Ability Care Services in Clermont, FL.',
+    'How to choose between home health and home care, what Medicare covers, signs it is time for help, and how to start care in Clermont, FL.',
   alternates: { canonical: '/resources' },
 };
 

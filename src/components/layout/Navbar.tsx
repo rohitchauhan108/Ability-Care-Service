@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { ArrowUpRight, ChevronDown, Menu, Phone, X } from 'lucide-react';
-import { SERVICES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, SERVICES, SITE_INFO } from '../../data/siteData';
 
 interface NavbarProps {
   currentPath: string;
@@ -13,10 +13,12 @@ interface NavbarProps {
 const MARQUEE_ITEMS = [
   { text: 'Finding the "ability" in disability', dot: '#F5B841' },
   { text: `Call ${SITE_INFO.phone}`, dot: '#D62828' },
-  { text: 'Medicare-Certified Home Health · CCN 687226', dot: '#56B8A6' },
+  { text: 'ACHC Accredited', dot: '#56B8A6' },
+  { text: 'Medicare-Certified Home Health', dot: '#D62828' },
   { text: 'Lake · Sumter · Hernando · Citrus Counties', dot: '#F5B841' },
-  { text: 'AHA BLS & CPR Classes — On-Site or At Our Office', dot: '#D62828' },
-  { text: `After Hours: ${SITE_INFO.afterHoursPhone}`, dot: '#56B8A6' },
+  ...(CPR_CLASSES_ENABLED
+    ? [{ text: 'AHA BLS & CPR Classes — On-Site or At Our Office', dot: '#D62828' }]
+    : []),
 ];
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
@@ -287,10 +289,10 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               </div>
 
               {[
-                { label: 'CPR Info', path: '/cpr-information' },
+                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Careers', path: '/careers' },
-                { label: 'Resources', path: '/resources' },
+                { label: 'Family Guide', path: '/resources' },
               ].map((item) => (
                 <a
                   key={item.path}
@@ -369,11 +371,11 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
                 { label: 'Home', path: '/' },
                 { label: 'About Us', path: '/about' },
                 { label: 'Services', path: '/services' },
-                { label: 'CPR Info', path: '/cpr-information' },
+                ...(CPR_CLASSES_ENABLED ? [{ label: 'CPR Info', path: '/cpr-information' }] : []),
                 { label: 'FAQs', path: '/faqs' },
                 { label: 'Enrollment', path: '/enrollment' },
                 { label: 'Careers', path: '/careers' },
-                { label: 'Resources', path: '/resources' },
+                { label: 'Family Guide', path: '/resources' },
                 { label: 'Client Stories', path: '/testimonials' },
                 { label: 'Contact', path: '/contact' },
               ].map((item) => (

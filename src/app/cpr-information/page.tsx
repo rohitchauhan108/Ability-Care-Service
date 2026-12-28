@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
+import { redirect } from 'next/navigation';
 import { CprView } from '../../components/PageViews';
-import { CPR_COURSES, SITE_INFO } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, CPR_COURSES, SITE_INFO } from '../../data/siteData';
 
 export const metadata: Metadata = {
-  title: 'AHA BLS & CPR Classes in Clermont, FL',
+  title: 'CPR Information: BLS & CPR Classes in Clermont, FL',
   description:
-    'AHA BLS Provider Course, Heartcode BLS Hands-On Skills Session, and Blended CPR training at our Clermont site or on-site at your facility.',
+    'BLS Provider, hands-on skills session, and blended learning course descriptions, prices, and class policies from Ability Care Services in Clermont, FL.',
   alternates: { canonical: '/cpr-information' },
 };
 
 export default function Page() {
+  // Temporary redirect while classes are paused, so old links and bookmarks still work.
+  if (!CPR_CLASSES_ENABLED) redirect('/');
+
   const coursesJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
