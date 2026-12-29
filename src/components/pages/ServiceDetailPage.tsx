@@ -3,8 +3,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SERVICES, SITE_INFO, type ServiceItem } from '../../data/siteData';
+import { ServiceIconBySlug } from '../icons/CareIcons';
 import { InquiryForm } from '../ui/Forms';
-import { EDITORIAL_EASE, MaskedHeadline, SectionReveal } from '../ui/SectionEffects';
+import { EDITORIAL_EASE, MaskedHeadline } from '../ui/SectionEffects';
 import { SectionLabel } from '../ui/SectionLabel';
 
 type Navigate = (path: string) => void;
@@ -20,7 +21,7 @@ const HERO_POSITION: Record<string, string> = {
 };
 
 const HEADING =
-  'font-display text-[clamp(2rem,3.8vw,3.2rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0E1F1C]';
+  'font-display text-title-section font-extrabold leading-[1.06] tracking-[-0.025em]';
 
 const link = (onNavigate: Navigate, path: string) => ({
   href: path,
@@ -29,6 +30,24 @@ const link = (onNavigate: Navigate, path: string) => ({
     onNavigate(path);
   },
 });
+
+/** Soft wallpaper made from the service's own icon, with every other row offset. */
+function HeroPattern({ slug }: { slug: string }) {
+  return (
+    <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_0%_100%,rgba(245,184,65,0.26),transparent_70%),radial-gradient(55%_70%_at_45%_0%,rgba(78,140,126,0.6),transparent_70%)]" />
+      <div className="absolute -inset-10 -rotate-6 space-y-14 text-white/[0.13]">
+        {Array.from({ length: 11 }, (_, row) => (
+          <div key={row} className={`flex gap-20 ${row % 2 ? 'ml-[62px]' : ''}`}>
+            {Array.from({ length: 10 }, (_, i) => (
+              <ServiceIconBySlug key={i} slug={slug} className="shrink-0 w-11 h-11" />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function ServiceHero({ service, onNavigate }: { service: ServiceItem; onNavigate: Navigate }) {
   const toForm = (e: React.MouseEvent) => {
@@ -39,27 +58,28 @@ function ServiceHero({ service, onNavigate }: { service: ServiceItem; onNavigate
 
   return (
     <section className="relative bg-[#17433B] text-white lg:min-h-[720px] lg:h-[86vh] lg:max-h-[860px] flex flex-col lg:block">
-      <div className="max-w-[1360px] mx-auto w-full h-full px-5 sm:px-8 lg:px-10 pt-[150px] lg:pt-[120px] pb-12 lg:pb-0 flex items-center">
+      <HeroPattern slug={service.slug} />
+      <div className="relative max-w-[1360px] mx-auto w-full h-full px-5 sm:px-8 lg:px-10 pt-[150px] lg:pt-[120px] pb-12 lg:pb-0 flex items-center">
         <div className="lg:w-[46%] lg:pr-10 space-y-6">
           <SectionLabel tone="dark">{service.categoryLabel}</SectionLabel>
           <MaskedHeadline
             as="h1"
             immediate
             text={service.title}
-            className="font-display text-[clamp(2.8rem,5.6vw,5rem)] font-extrabold leading-[1] tracking-[-0.035em]"
+            className="font-display text-title-page font-extrabold leading-[1] tracking-[-0.035em]"
           />
-          <p className="text-[18px] lg:text-[20px] leading-[1.6] text-white/85 max-w-[44ch]">{service.description}</p>
+          <p className="text-[16px] leading-[1.6] text-white/85 max-w-[44ch]">{service.description}</p>
           <div className="flex flex-wrap items-center gap-x-7 gap-y-4 pt-2">
             <a
               href="#request"
               onClick={toForm}
-              className="focus-light inline-flex items-center justify-center min-h-[54px] px-7 rounded-[14px] bg-[#F5B841] text-[#0D2924] text-[17px] font-bold hover:bg-white transition-colors"
+              className="focus-light inline-flex items-center justify-center min-h-[54px] px-7 rounded-[14px] bg-[#F5B841] text-[#0D2924] text-[16px] font-bold hover:bg-white transition-colors"
             >
               Request {service.title}
             </a>
             <a
               {...link(onNavigate, '/services')}
-              className="focus-light text-[17px] font-bold underline decoration-2 decoration-[#F5B841] underline-offset-[6px] hover:text-[#F5B841] transition-colors"
+              className="focus-light text-[16px] font-bold underline decoration-2 decoration-[#F5B841] underline-offset-[6px] hover:text-[#F5B841] transition-colors"
             >
               All services
             </a>
@@ -138,7 +158,7 @@ function FridgeDoor({ service }: { service: ServiceItem }) {
 
           <div className="grid lg:grid-cols-12 gap-x-14 gap-y-12 items-start">
             <Paper tilt={-1.2} delay={0} magnet="#D62828" className="lg:col-span-7 bg-white px-6 sm:px-10 pt-12 pb-10">
-              <h2 className="font-display text-[clamp(1.9rem,3vw,2.6rem)] font-extrabold leading-tight tracking-[-0.02em] text-[#0E1F1C]">
+              <h2 className="font-display text-title-feature font-extrabold leading-tight tracking-[-0.02em] text-[#0E1F1C]">
                 What’s included
               </h2>
               <ul className="mt-5">
@@ -158,7 +178,7 @@ function FridgeDoor({ service }: { service: ServiceItem }) {
                         transition={{ duration: 0.4, delay: 0.45 + i * 0.22, opacity: { duration: 0.01, delay: 0.45 + i * 0.22 } }}
                       />
                     </svg>
-                    <span className="font-display text-[19px] sm:text-[23px] font-bold leading-snug text-[#0E1F1C]">{point}</span>
+                    <span className="font-display text-[16px] font-bold leading-snug text-[#0E1F1C]">{point}</span>
                   </li>
                 ))}
               </ul>
@@ -166,19 +186,19 @@ function FridgeDoor({ service }: { service: ServiceItem }) {
 
             <div className="lg:col-span-5 grid sm:grid-cols-2 lg:grid-cols-1 gap-12">
               <Paper tilt={2.2} delay={0.15} magnet="#17433B" className="bg-[#F5B841] px-7 pt-10 pb-8">
-                <h3 className="font-display text-[24px] font-extrabold text-[#0D2924]">Best for</h3>
-                <p className="mt-2 text-[18px] leading-[1.55] font-semibold text-[#0D2924]">{service.whoItHelps}</p>
+                <h3 className="font-display text-title-medium font-extrabold text-[#0D2924]">Best for</h3>
+                <p className="mt-2 text-[16px] leading-[1.55] font-semibold text-[#0D2924]">{service.whoItHelps}</p>
               </Paper>
               <Paper tilt={-1.8} delay={0.3} magnet="#E59B11" className="bg-[#FFFFFF] px-7 pt-10 pb-8">
-                <h3 className="font-display text-[24px] font-extrabold text-[#0E1F1C]">Getting started</h3>
-                <p className="mt-2 text-[18px] leading-[1.55] font-semibold text-[#405551]">{service.howVisitsWork}</p>
+                <h3 className="font-display text-title-medium font-extrabold text-[#0E1F1C]">Getting started</h3>
+                <p className="mt-2 text-[16px] leading-[1.55] font-semibold text-[#405551]">{service.howVisitsWork}</p>
               </Paper>
               {/* The agency's own fridge magnet */}
               <a
                 href={SITE_INFO.phoneHref}
                 className="focus-light sm:col-span-2 lg:col-span-1 justify-self-center lg:justify-self-end rotate-1 hover:rotate-0 transition-transform rounded-[12px] bg-[#17433B] text-white px-7 py-4 text-center shadow-[0_8px_12px_-4px_rgba(13,41,36,0.7),inset_0_2px_3px_rgba(255,255,255,0.25)]"
               >
-                <span className="block text-[15px] font-bold">{SITE_INFO.shortName}</span>
+                <span className="block text-[16px] font-bold">{SITE_INFO.shortName}</span>
                 <span className="block font-display text-[27px] font-extrabold leading-tight text-[#F5B841]">{SITE_INFO.phone}</span>
               </a>
             </div>
@@ -191,24 +211,34 @@ function FridgeDoor({ service }: { service: ServiceItem }) {
 
 function RequestForm({ service }: { service: ServiceItem }) {
   return (
-    <section id="request" className="bg-white py-20 lg:py-28 scroll-mt-0">
-      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-10 lg:gap-16">
-        <div className="lg:col-span-5 space-y-5 lg:sticky lg:top-28 self-start">
+    <section id="request" className="bg-[#17433B] text-white py-20 lg:py-28 overflow-x-clip">
+      <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <div className="lg:col-span-5 space-y-5">
           <h2 className={HEADING}>Request {service.title}</h2>
-          <p className="text-[18px] leading-[1.65] text-[#405551]">
+          <p className="text-[16px] leading-[1.65] text-white/85 max-w-[40ch]">
             Our Clermont office is open {SITE_INFO.hoursWeekday}. You can also call{' '}
             <a
               href={SITE_INFO.phoneHref}
-              className="font-bold text-[#17433B] underline decoration-2 decoration-[#F5B841] underline-offset-4 hover:decoration-[#17433B] whitespace-nowrap"
+              className="focus-light font-bold text-[#F5B841] underline decoration-2 underline-offset-4 hover:text-white transition-colors whitespace-nowrap"
             >
               {SITE_INFO.phone}
             </a>
             .
           </p>
+          {/* Postage stamp: the dotted border in the section colour cuts the perforations */}
+          <div className="hidden lg:block w-[250px] mt-10 ml-2 -rotate-3 bg-white border-[9px] border-dotted border-[#17433B] p-2.5">
+            <img
+              src={service.image}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`block w-full aspect-[4/5] object-cover ${HERO_POSITION[service.slug] ?? 'object-center'}`}
+            />
+          </div>
         </div>
-        <SectionReveal className="lg:col-span-7">
-          <InquiryForm key={service.slug} variant="enrollment" defaultService={service.title} />
-        </SectionReveal>
+        <div className="lg:col-span-7">
+          <InquiryForm key={service.slug} variant="enrollment" defaultService={service.title} envelope />
+        </div>
       </div>
     </section>
   );
@@ -223,7 +253,7 @@ function MoreCare({ service, onNavigate }: { service: ServiceItem; onNavigate: N
   return (
     <section className="bg-[#EEF5F3] py-20 lg:py-24">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
-        <h2 className={HEADING}>More care options</h2>
+        <h2 className={`${HEADING} text-[#0E1F1C]`}>More care options</h2>
         <ul className="flex flex-col lg:flex-row gap-4 lg:h-[440px]">
           {others.map((item) => (
             <li
@@ -243,7 +273,7 @@ function MoreCare({ service, onNavigate }: { service: ServiceItem; onNavigate: N
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-[#0D2924] via-[#0D2924]/45 via-35% to-transparent to-65%" />
                 <span className="absolute inset-x-6 bottom-6 lg:w-[340px] lg:max-w-[calc(100%-3rem)] text-white">
-                  <span className="block font-display text-[25px] font-extrabold leading-tight">{item.title}</span>
+                  <span className="block font-display text-title-medium font-extrabold leading-tight">{item.title}</span>
                   <span className="block mt-1.5 text-[16px] leading-snug text-white/90">{item.summary}</span>
                 </span>
               </a>

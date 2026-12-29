@@ -20,7 +20,7 @@ const TONES = {
 export function SectionLabel({ children, tone = 'light', icon }: SectionLabelProps) {
   return (
     <span
-      className={`inline-flex items-center gap-2.5 rounded-lg border px-3.5 py-2 text-[15px] sm:text-[16px] font-bold leading-tight tracking-[0.02em] ${TONES[tone]}`}
+      className={`inline-flex items-center gap-2.5 rounded-lg border px-3.5 py-2 text-[16px] font-bold leading-tight tracking-[0.02em] ${TONES[tone]}`}
     >
       {icon ?? <span className="w-1 h-4 rounded-full bg-[#E59B11] shrink-0" aria-hidden="true" />}
       <span>{children}</span>

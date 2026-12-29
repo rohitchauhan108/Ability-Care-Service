@@ -109,7 +109,7 @@ const POLICIES: { title: string; body: string; options?: string[] }[] = [
 ];
 
 const H2 =
-  'font-display text-[30px] sm:text-[38px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#0E1F1C]';
+  'font-display text-title-section font-extrabold leading-[1.08] tracking-[-0.02em] text-[#0E1F1C]';
 const WRAP = 'max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10';
 
 export function CprPage() {
@@ -129,7 +129,7 @@ export function CprPage() {
 
       {!CPR_CLASSES_ENABLED && (
         <div className={`${WRAP} pt-8 lg:pt-12`}>
-          <p className="rounded-[18px] border border-[#EBC777] bg-[#FDF0D0] px-6 py-5 text-[17px] leading-[1.55] text-[#0E1F1C]">
+          <p className="rounded-[18px] border border-[#EBC777] bg-[#FDF0D0] px-6 py-5 text-[16px] leading-[1.55] text-[#0E1F1C]">
             <strong>Classes are currently paused.</strong> The details below are for reference. For
             questions, call{' '}
             <a href={SITE_INFO.phoneHref} className="font-bold text-[#17433B] underline underline-offset-4">
@@ -152,7 +152,7 @@ export function CprPage() {
                 key={course.title}
                 className="grid lg:grid-cols-12 gap-4 lg:gap-12 py-9 border-b border-[#CBDCD7]"
               >
-                <h3 className="lg:col-span-4 font-display text-[25px] font-bold text-[#17433B]">
+                <h3 className="lg:col-span-4 font-display text-title-medium font-bold text-[#17433B]">
                   {course.title}
                 </h3>
                 <div className="lg:col-span-8 space-y-4 text-[16px] leading-[1.65] text-[#405551] max-w-[72ch]">
@@ -168,7 +168,7 @@ export function CprPage() {
                     </p>
                   )}
                   {course.notes && (
-                    <ul className="list-disc pl-5 space-y-1 text-[15px]">
+                    <ul className="list-disc pl-5 space-y-1 text-[16px]">
                       {course.notes.map((note) => (
                         <li key={note}>{note}</li>
                       ))}
@@ -187,7 +187,7 @@ export function CprPage() {
           <div>
             <h2 className={H2}>Prices and course length</h2>
             <div className="mt-7 rounded-[20px] bg-white border border-[#DCEBE6] overflow-hidden">
-              <table className="w-full text-left text-[15px] sm:text-[16px]">
+              <table className="w-full text-left text-[16px]">
                 <thead className="bg-[#17433B] text-white">
                   <tr>
                     <th scope="col" className="px-4 sm:px-6 py-4 font-bold">Course type</th>
@@ -221,7 +221,7 @@ export function CprPage() {
           </div>
 
           <div className="hero-teal-canvas rounded-[24px] text-white p-7 sm:p-10 self-start">
-            <h2 className="font-display text-[28px] sm:text-[32px] font-extrabold leading-tight">
+            <h2 className="font-display text-title-feature font-extrabold leading-tight">
               {CPR_CLASSES_ENABLED ? 'Register for a class' : 'Registration is paused'}
             </h2>
             <p className="mt-4 text-[16px] leading-[1.6] text-white/85">
@@ -268,7 +268,7 @@ export function CprPage() {
         <div className={`${WRAP} grid lg:grid-cols-12 gap-8 lg:gap-12`}>
           <div className="lg:col-span-4">
             <h2 className={H2}>CPR class policies</h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#405551]">
+            <p className="mt-4 text-[16px] leading-[1.6] text-[#405551]">
               Please read these before you register.
             </p>
           </div>
@@ -276,7 +276,7 @@ export function CprPage() {
             {POLICIES.map((policy) => (
               <details key={policy.title} className="group border-b border-[#CBDCD7]">
                 <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
-                  <h3 className="font-display text-[20px] font-bold text-[#0E1F1C]">{policy.title}</h3>
+                  <h3 className="font-display text-title-card font-bold text-[#0E1F1C]">{policy.title}</h3>
                   <ChevronDown
                     className="w-5 h-5 shrink-0 text-[#2A6E61] transition-transform group-open:rotate-180"
                     aria-hidden="true"

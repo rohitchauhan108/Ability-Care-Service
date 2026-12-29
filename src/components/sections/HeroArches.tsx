@@ -50,7 +50,7 @@ export function HeroArches() {
             />
           </motion.div>
           <div className={`h-1.5 mt-2 rounded-full ${arch.bar}`} aria-hidden="true" />
-          <figcaption className="pt-2.5 text-[13px] sm:text-[17px] font-bold text-white">
+          <figcaption className="pt-2.5 text-[13px] sm:text-[16px] font-bold text-white">
             {arch.caption}
           </figcaption>
         </figure>

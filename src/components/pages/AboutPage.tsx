@@ -19,7 +19,7 @@ interface NavProps {
 }
 
 const HEADLINE =
-  'font-display text-[clamp(2.1rem,4vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-0.025em]';
+  'font-display text-title-section font-extrabold leading-[1.06] tracking-[-0.025em]';
 
 /* ------------------------------------------------------------
    THREE CHECKS, THREE LOCKS, ONE FRONT DOOR
@@ -102,7 +102,7 @@ function CheckRow({ index, progress }: { index: number; progress: MotionValue<nu
     <li className="flex items-start gap-5 py-6 border-t border-[#CBDCD7]">
       <Deadbolt index={index} progress={progress} className="w-12 h-12 shrink-0" />
       <div className="space-y-1">
-        <h3 className="font-display text-[22px] font-extrabold leading-tight text-[#0E1F1C]">{CHECKS[index].title}</h3>
+        <h3 className="font-display text-title-card font-extrabold leading-tight text-[#0E1F1C]">{CHECKS[index].title}</h3>
         <p className="text-[16px] leading-relaxed text-[#405551] max-w-[48ch]">{CHECKS[index].text}</p>
       </div>
     </li>
@@ -132,7 +132,7 @@ function ThreeChecks({ onNavigate }: NavProps) {
         <div className="lg:col-span-7 space-y-8">
           <div className="space-y-5">
             <MaskedHeadline as="h2" text="A trusted alternative to facility care" className={`${HEADLINE} text-[#0E1F1C]`} />
-            <p className="text-[18px] leading-[1.65] text-[#405551] max-w-[52ch]">
+            <p className="text-[16px] leading-[1.65] text-[#405551] max-w-[52ch]">
               You are opening your front door to someone new. Every nurse, therapist, aide, and companion passes these
               three checks first.
             </p>
@@ -267,10 +267,10 @@ function Badge({ index, onNavigate }: { index: number } & NavProps) {
             />
           </div>
           <div className="pt-4 space-y-1.5 lg:min-h-[7.6rem]">
-            <h3 className="font-display text-[19px] font-extrabold leading-[1.2] text-[#0E1F1C]">{team.role}</h3>
-            <p className="text-[15px] leading-snug text-[#405551]">{team.credentials}</p>
+            <h3 className="font-display text-title-card font-extrabold leading-[1.2] text-[#0E1F1C]">{team.role}</h3>
+            <p className="text-[16px] leading-snug text-[#405551]">{team.credentials}</p>
           </div>
-          <span className="inline-block mt-3 text-[15px] font-bold text-[#17433B] underline decoration-2 decoration-[#F5B841] underline-offset-[5px] group-hover:decoration-[#17433B]">
+          <span className="inline-block mt-3 text-[16px] font-bold text-[#17433B] underline decoration-2 decoration-[#F5B841] underline-offset-[5px] group-hover:decoration-[#17433B]">
             {link.label}
           </span>
         </div>
@@ -288,7 +288,7 @@ function TeamBadges({ onNavigate }: NavProps) {
     <section className="bg-[#EEF5F3] pt-20 lg:pt-28 pb-16 lg:pb-24 overflow-hidden">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-5 lg:items-end">
         <MaskedHeadline as="h2" text="Know who is at the door" className={`${HEADLINE} lg:col-span-7 text-[#0E1F1C]`} />
-        <p className="lg:col-span-5 text-[17px] leading-relaxed text-[#405551] max-w-[46ch]">
+        <p className="lg:col-span-5 text-[16px] leading-relaxed text-[#405551] max-w-[46ch]">
           Our team covers five roles. Pick a badge to see how that role can help at home.
         </p>
       </div>
@@ -323,7 +323,7 @@ function MissionBand({ onNavigate }: NavProps) {
         className="w-full h-full object-cover aspect-[4/3] lg:aspect-auto lg:min-h-[620px]"
       />
       <SectionReveal className="self-center px-5 sm:px-8 lg:px-16 xl:px-20 py-16 lg:py-20 lg:max-w-[700px] space-y-8">
-        <h2 className="font-display text-[20px] font-bold text-[#F5B841]">Our mission</h2>
+        <h2 className="font-display text-title-card font-bold text-[#F5B841]">Our mission</h2>
         <p className="font-display text-[clamp(1.6rem,2.7vw,2.5rem)] font-bold leading-[1.28] tracking-[-0.01em] text-balance">
           We aim to preserve the dignity of our patients through exceptional care delivery that promotes independence
           and quality of life.

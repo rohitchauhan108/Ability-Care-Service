@@ -77,7 +77,7 @@ export function ServiceArea({ onNavigate }: ServiceAreaProps) {
             text="Local care across"
             accent="4 counties."
             accentClassName="text-[#2A6E61]"
-            className="font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0E1F1C]"
+            className="font-display text-title-section font-extrabold leading-[1.05] tracking-[-0.025em] text-[#0E1F1C]"
           />
         </div>
 
@@ -160,7 +160,7 @@ export function ServiceArea({ onNavigate }: ServiceAreaProps) {
                       aria-expanded={isActive}
                       aria-controls={`county-${id}`}
                       onClick={() => setActiveId(id)}
-                      className={`w-full flex items-center justify-between gap-4 py-4 text-left font-display text-[24px] sm:text-[28px] font-extrabold tracking-[-0.015em] cursor-pointer transition-colors ${
+                      className={`w-full flex items-center justify-between gap-4 py-4 text-left font-display text-title-medium font-extrabold tracking-[-0.015em] cursor-pointer transition-colors ${
                         isActive ? 'text-[#17433B]' : 'text-[#5C726D] hover:text-[#17433B]'
                       }`}
                     >
@@ -189,7 +189,7 @@ export function ServiceArea({ onNavigate }: ServiceAreaProps) {
                         <div className="pt-4 pb-6 flex flex-wrap items-center gap-x-6 gap-y-3">
                           <a
                             href={SITE_INFO.phoneHref}
-                            className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-[14px] bg-[#17433B] text-white text-[15px] font-bold hover:bg-[#2A6E61] transition-colors"
+                            className="inline-flex items-center gap-2 px-5 min-h-[46px] rounded-[14px] bg-[#17433B] text-white text-[16px] font-bold hover:bg-[#2A6E61] transition-colors"
                           >
                             <Phone className="w-4 h-4 text-[#F5B841]" />
                             <span>{SITE_INFO.phone}</span>
@@ -200,7 +200,7 @@ export function ServiceArea({ onNavigate }: ServiceAreaProps) {
                               e.preventDefault();
                               onNavigate('/careers');
                             }}
-                            className="action-link text-[15px] text-[#17433B]"
+                            className="action-link text-[16px] text-[#17433B]"
                           >
                             <span>View openings</span>
                             <ArrowUpRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export function ServiceArea({ onNavigate }: ServiceAreaProps) {
               );
             })}
           </ul>
-          <div className="mt-6 flex items-start gap-3 text-[15px] text-[#405551]">
+          <div className="mt-6 flex items-start gap-3 text-[16px] text-[#405551]">
             <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-[#D62828]" />
             <p>
               {SITE_INFO.fullAddress}{' '}

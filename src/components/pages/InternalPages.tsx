@@ -70,10 +70,10 @@ export function PatternedHero({
             immediate
             text={title}
             accent={accent}
-            className="font-display text-[clamp(2.5rem,5vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em]"
+            className="font-display text-title-page font-extrabold leading-[1.03] tracking-[-0.03em]"
           />
           <SectionReveal immediate variant="blur" delay={0.14}>
-            <p className="text-[17px] leading-[1.6] text-white/80 max-w-[52ch]">{subtitle}</p>
+            <p className="text-[16px] leading-[1.6] text-white/80 max-w-[52ch]">{subtitle}</p>
           </SectionReveal>
         </div>
 
@@ -120,7 +120,7 @@ export function MissionPage({ onNavigate }: NavProps) {
           </blockquote>
           <div className="flex flex-wrap justify-center gap-6 pt-6 border-t border-[#E4ECEA]">
             {PHILOSOPHY_PILLARS.map((p) => (
-              <span key={p.number} className="font-display text-[20px] font-bold text-[#2A6E61]">
+              <span key={p.number} className="font-display text-[16px] font-bold text-[#2A6E61]">
                 {p.title}
               </span>
             ))}
@@ -128,7 +128,7 @@ export function MissionPage({ onNavigate }: NavProps) {
           <button
             type="button"
             onClick={() => onNavigate('/services')}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] cursor-pointer"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[16px] font-bold hover:bg-[#2A6E61] cursor-pointer"
           >
             <span>Explore Our Services</span>
             <ArrowRight className="w-4 h-4" />
@@ -188,11 +188,11 @@ export function ServicesDirectoryPage({ onNavigate }: NavProps) {
               >
                 <div className="flex items-center gap-3 text-[#2A6E61]">
                   <ServiceIconBySlug slug={service.slug} className="w-8 h-8" />
-                  <span className="font-mono text-[13px] font-bold">
+                  <span className="font-mono text-[16px] font-bold">
                     {service.number} · {service.categoryLabel}
                   </span>
                 </div>
-                <h2 className="font-display text-[34px] font-extrabold text-[#0E1F1C]">
+                <h2 className="font-display text-title-feature font-extrabold text-[#0E1F1C]">
                   {service.title}
                 </h2>
                 <p className="text-[16px] text-[#405551] max-w-[44ch]">{service.description}</p>
@@ -202,7 +202,7 @@ export function ServicesDirectoryPage({ onNavigate }: NavProps) {
                     e.preventDefault();
                     onNavigate(`/services/${service.slug}`);
                   }}
-                  className="action-link text-[15px] text-[#17433B] pt-1"
+                  className="action-link text-[16px] text-[#17433B] pt-1"
                 >
                   <span>View details</span>
                   <ArrowUpRight className="w-4 h-4" />
@@ -235,9 +235,9 @@ export function EnrollmentPage() {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {ENROLLMENT_STEPS.map((s) => (
             <div key={s.number} className="space-y-2">
-              <span className="font-mono text-[14px] font-bold text-[#E59B11]">{s.number}</span>
-              <h2 className="font-display text-[22px] font-bold text-[#0E1F1C]">{s.title}</h2>
-              <p className="text-[14px] text-[#405551]">{s.description}</p>
+              <span className="font-mono text-[16px] font-bold text-[#E59B11]">{s.number}</span>
+              <h2 className="font-display text-title-card font-bold text-[#0E1F1C]">{s.title}</h2>
+              <p className="text-[16px] text-[#405551]">{s.description}</p>
             </div>
           ))}
         </div>
@@ -251,7 +251,7 @@ export function EnrollmentPage() {
               role="tab"
               aria-selected={mode === 'enrollment'}
               onClick={() => setMode('enrollment')}
-              className={`px-5 py-2.5 rounded-full text-[13px] font-bold cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-[16px] font-bold cursor-pointer ${
                 mode === 'enrollment' ? 'bg-[#17433B] text-white' : 'text-[#405551]'
               }`}
             >
@@ -262,7 +262,7 @@ export function EnrollmentPage() {
               role="tab"
               aria-selected={mode === 'referral'}
               onClick={() => setMode('referral')}
-              className={`px-5 py-2.5 rounded-full text-[13px] font-bold cursor-pointer ${
+              className={`px-5 py-2.5 rounded-full text-[16px] font-bold cursor-pointer ${
                 mode === 'referral' ? 'bg-[#17433B] text-white' : 'text-[#405551]'
               }`}
             >
@@ -296,13 +296,13 @@ export function CareersPage() {
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
           {/* Department Selector Tabs */}
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="inline-flex flex-wrap p-1.5 rounded-full bg-white border border-[#CBDCD7] gap-1" role="tablist">
+            <div className="inline-flex flex-wrap p-1.5 rounded-[30px] bg-white border border-[#CBDCD7] gap-1" role="tablist">
               <button
                 type="button"
                 role="tab"
                 aria-selected={track === 'home-health'}
                 onClick={() => setTrack('home-health')}
-                className={`px-5 py-2.5 rounded-full text-[13px] font-bold cursor-pointer transition-all ${
+                className={`px-5 py-2.5 rounded-full text-[16px] font-bold cursor-pointer transition-all ${
                   track === 'home-health' ? 'bg-[#17433B] text-white' : 'text-[#405551] hover:text-[#0E1F1C]'
                 }`}
               >
@@ -313,7 +313,7 @@ export function CareersPage() {
                 role="tab"
                 aria-selected={track === 'home-care'}
                 onClick={() => setTrack('home-care')}
-                className={`px-5 py-2.5 rounded-full text-[13px] font-bold cursor-pointer transition-all ${
+                className={`px-5 py-2.5 rounded-full text-[16px] font-bold cursor-pointer transition-all ${
                   track === 'home-care' ? 'bg-[#17433B] text-white' : 'text-[#405551] hover:text-[#0E1F1C]'
                 }`}
               >
@@ -325,7 +325,7 @@ export function CareersPage() {
               href={REAL_LINKS.careers}
               target="_blank"
               rel="noopener noreferrer"
-              className="action-link text-[13px] text-[#17433B]"
+              className="action-link text-[16px] text-[#17433B]"
             >
               <span>Official Careers Page</span>
               <ExternalLink className="w-3.5 h-3.5" />
@@ -336,10 +336,10 @@ export function CareersPage() {
             {/* Left Real Contact & Hours Sidebar (Matching Screenshot!) */}
             <aside className="lg:col-span-4 space-y-5">
               <div className="bg-white border border-[#DCEBE6] rounded-2xl p-6 space-y-4">
-                <h2 className="font-display text-[20px] font-bold text-[#0E1F1C]">
+                <h2 className="font-display text-title-card font-bold text-[#0E1F1C]">
                   Contact <span className="text-[#D62828]">Information</span>
                 </h2>
-                <div className="space-y-3 text-[14px] text-[#405551]">
+                <div className="space-y-3 text-[16px] text-[#405551]">
                   <div>
                     <p className="font-semibold text-[#0E1F1C]">{SITE_INFO.addressLine1}</p>
                     <p>{SITE_INFO.addressLine2}</p>
@@ -347,13 +347,13 @@ export function CareersPage() {
                       href={REAL_LINKS.locationPage}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[13px] font-bold text-[#D62828] hover:underline mt-1"
+                      className="inline-flex items-center gap-1 text-[16px] font-bold text-[#D62828] hover:underline mt-1"
                     >
                       <span>View Map &amp; Directions</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   </div>
-                  <div className="pt-2 border-t border-[#E4ECEA] space-y-1 font-mono text-[13px]">
+                  <div className="pt-2 border-t border-[#E4ECEA] space-y-1 font-mono text-[16px]">
                     <p>
                       Phone:{' '}
                       <a href={SITE_INFO.phoneHref} className="font-bold text-[#0E1F1C] hover:text-[#17433B]">
@@ -382,7 +382,7 @@ export function CareersPage() {
                 <span className="w-12 h-12 rounded-full bg-[#E59B11]/20 text-[#9A6305] flex items-center justify-center shrink-0">
                   <Clock className="w-6 h-6" />
                 </span>
-                <div className="text-[14px]">
+                <div className="text-[16px]">
                   <p className="font-bold text-[#9A6305]">Business Hours:</p>
                   <p className="font-semibold text-[#0E1F1C]">{SITE_INFO.hoursWeekday}</p>
                   <p className="text-[#405551]">{SITE_INFO.hoursWeekend}</p>
@@ -397,7 +397,7 @@ export function CareersPage() {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white border border-[#DCEBE6] text-[13px] font-bold text-[#17433B] hover:border-[#17433B] transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-white border border-[#DCEBE6] text-[16px] font-bold text-[#17433B] hover:border-[#17433B] transition-colors"
                   >
                     <span>{soc.name}</span>
                     <ExternalLink className="w-3.5 h-3.5 opacity-60" />
@@ -411,10 +411,10 @@ export function CareersPage() {
               {track === 'home-health' ? (
                 <div className="space-y-5">
                   <div className="space-y-2 pb-2">
-                    <h2 className="font-display text-[30px] font-extrabold text-[#0E1F1C]">
+                    <h2 className="font-display text-title-feature font-extrabold text-[#0E1F1C]">
                       Home Health Applications
                     </h2>
-                    <p className="text-[15px] text-[#405551]">
+                    <p className="text-[16px] text-[#405551]">
                       Start with the General Application, then complete the skills self-assessment for your discipline below (official Cognito Forms portals).
                     </p>
                   </div>
@@ -432,12 +432,12 @@ export function CareersPage() {
                           <span className="font-mono text-[11px] font-bold text-[#2A6E61] uppercase">
                             {app.step}
                           </span>
-                          <h3 className="font-display text-[20px] font-bold text-[#0E1F1C] group-hover:text-[#17433B]">
+                          <h3 className="font-display text-title-card font-bold text-[#0E1F1C] group-hover:text-[#17433B]">
                             {app.title}
                           </h3>
-                          <p className="text-[14px] text-[#405551]">{app.description}</p>
+                          <p className="text-[16px] text-[#405551]">{app.description}</p>
                         </div>
-                        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#17433B] text-white text-[13px] font-bold shrink-0 self-start sm:self-center group-hover:bg-[#2A6E61] transition-colors">
+                        <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#17433B] text-white text-[16px] font-bold shrink-0 self-start sm:self-center group-hover:bg-[#2A6E61] transition-colors">
                           <span>Open Form</span>
                           <ExternalLink className="w-3.5 h-3.5" />
                         </span>
@@ -448,10 +448,10 @@ export function CareersPage() {
               ) : (
                 <div className="space-y-6">
                   <div className="space-y-2">
-                    <h2 className="font-display text-[30px] font-extrabold text-[#0E1F1C]">
+                    <h2 className="font-display text-title-feature font-extrabold text-[#0E1F1C]">
                       Open Home Care Positions (CNAs &amp; HHAs)
                     </h2>
-                    <p className="text-[15px] text-[#405551]">
+                    <p className="text-[16px] text-[#405551]">
                       {HOME_CARE_COMPENSATION}
                     </p>
                   </div>
@@ -467,16 +467,16 @@ export function CareersPage() {
                           <p className="font-mono text-[11px] font-bold text-[#E59B11] uppercase">
                             {pos.status}
                           </p>
-                          <h3 className="font-display text-[21px] font-bold text-[#0E1F1C]">
+                          <h3 className="font-display text-title-card font-bold text-[#0E1F1C]">
                             {pos.title}
                           </h3>
-                          <p className="text-[14px] text-[#405551]">
+                          <p className="text-[16px] text-[#405551]">
                             <strong className="text-[#0E1F1C]">Areas:</strong> {pos.cities}
                           </p>
                         </div>
                         <a
                           href={`${SITE_INFO.emailHref}?subject=${encodeURIComponent(`Application: ${pos.title}`)}`}
-                          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#17433B] text-white text-[13px] font-bold hover:bg-[#2A6E61] transition-colors"
+                          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-[#17433B] text-white text-[16px] font-bold hover:bg-[#2A6E61] transition-colors"
                         >
                           <span>Apply via Email</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -487,10 +487,10 @@ export function CareersPage() {
 
                   {/* Real Qualifications Checklist */}
                   <div className="bg-white border border-[#DCEBE6] rounded-2xl p-7 space-y-4">
-                    <h3 className="font-display text-[22px] font-bold text-[#0E1F1C]">
+                    <h3 className="font-display text-title-card font-bold text-[#0E1F1C]">
                       Ideal Candidate Requirements
                     </h3>
-                    <ul className="grid sm:grid-cols-2 gap-3 text-[14px] text-[#0E1F1C]">
+                    <ul className="grid sm:grid-cols-2 gap-3 text-[16px] text-[#0E1F1C]">
                       {HOME_CARE_REQUIREMENTS.map((req) => (
                         <li key={req} className="flex items-start gap-2.5">
                           <Check className="w-4 h-4 text-[#2A6E61] mt-0.5 shrink-0" />
@@ -498,7 +498,7 @@ export function CareersPage() {
                         </li>
                       ))}
                     </ul>
-                    <div className="pt-3 border-t border-[#E4ECEA] flex flex-wrap gap-5 text-[13px]">
+                    <div className="pt-3 border-t border-[#E4ECEA] flex flex-wrap gap-5 text-[16px]">
                       <a
                         href={REAL_LINKS.openPositions}
                         target="_blank"
@@ -537,17 +537,17 @@ export function TestimonialsPage() {
           {FEEDBACK_THEMES.map((item) => (
             <StaggerItem key={item.id}>
               <blockquote className="space-y-3 border-b border-[#CBDCD7] pb-10">
-                <p className="text-[13px] font-bold text-[#2A6E61]">{item.theme}</p>
+                <p className="text-[16px] font-bold text-[#2A6E61]">{item.theme}</p>
                 <p className="font-display text-[clamp(1.4rem,2.6vw,2.1rem)] font-bold text-[#0E1F1C]">
                   &ldquo;{item.quote}&rdquo;
                 </p>
-                <p className="text-[13px] text-[#5C726D]">{item.source}</p>
+                <p className="text-[16px] text-[#5C726D]">{item.source}</p>
               </blockquote>
             </StaggerItem>
           ))}
           <a
             href={`${SITE_INFO.emailHref}?subject=${encodeURIComponent('Feedback about my care')}`}
-            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61]"
+            className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[16px] font-bold hover:bg-[#2A6E61]"
           >
             <span>Email Your Feedback</span>
             <ArrowRight className="w-4 h-4" />
@@ -574,7 +574,7 @@ export function ContactPage() {
       <section className="py-20 section-pattern-mist">
         <SectionReveal variant="scale" className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
         <div className="grid lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-xl">
-          <div className="lg:col-span-5 hero-teal-canvas relative overflow-hidden text-white p-10 text-[15px]">
+          <div className="lg:col-span-5 hero-teal-canvas relative overflow-hidden text-white p-10 text-[16px]">
             <AmbientAurora />
             <div className="relative z-10 space-y-6">
               <div className="flex items-start gap-3">
@@ -597,7 +597,7 @@ export function ContactPage() {
                     href={SITE_INFO.mapUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 mt-1 text-[13px] text-[#F5B841] hover:underline"
+                    className="inline-flex items-center gap-1 mt-1 text-[16px] text-[#F5B841] hover:underline"
                   >
                     <span>View Map &amp; Directions</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -615,7 +615,7 @@ export function ContactPage() {
                     href={soc.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/12 text-[13px] font-semibold text-white hover:bg-[#E59B11] hover:text-[#0D2924] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/12 text-[16px] font-semibold text-white hover:bg-[#E59B11] hover:text-[#0D2924] transition-colors"
                   >
                     <span>{soc.label}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

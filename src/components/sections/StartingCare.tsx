@@ -204,9 +204,9 @@ export function StartingCare({ onNavigate }: StartingCareProps) {
             text="Starting care is"
             accent="simple."
             accentClassName="text-[#2A6E61]"
-            className="font-display text-[clamp(2.4rem,5vw,4.25rem)] leading-[1.05] font-extrabold text-[#0E1F1C] tracking-[-0.03em]"
+            className="font-display text-title-section leading-[1.05] font-extrabold text-[#0E1F1C] tracking-[-0.03em]"
           />
-          <p className="max-w-[44ch] text-[17px] lg:text-[19px] leading-relaxed text-[#405551]">
+          <p className="max-w-[44ch] text-[16px] leading-relaxed text-[#405551]">
             Four steps from your first call to care at your own front door. We smooth the way.
           </p>
           <a
@@ -262,8 +262,8 @@ export function StartingCare({ onNavigate }: StartingCareProps) {
                 {i + 1}
               </span>
               <div className="space-y-1.5">
-                <h3 className="font-display text-[23px] lg:text-[26px] font-extrabold leading-tight">{step.title}</h3>
-                <p className="text-[16px] lg:text-[17px] leading-relaxed text-white/85">
+                <h3 className="font-display text-title-medium font-extrabold leading-tight">{step.title}</h3>
+                <p className="text-[16px] leading-relaxed text-white/85">
                   <PhoneText text={step.description} />
                 </p>
               </div>

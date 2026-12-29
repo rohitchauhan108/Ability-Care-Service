@@ -79,7 +79,7 @@ const FIRST_CALL_CHECKLIST = [
 ];
 
 const H2 =
-  'font-display text-[30px] sm:text-[38px] font-extrabold leading-[1.08] tracking-[-0.02em]';
+  'font-display text-title-section font-extrabold leading-[1.08] tracking-[-0.02em]';
 const WRAP = 'max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10';
 
 export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => void }) {
@@ -103,7 +103,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
         <div className={`${WRAP} space-y-10`}>
           <SectionReveal variant="rise">
             <h2 className={`${H2} text-[#0E1F1C]`}>Which kind of care do you need?</h2>
-            <p className="mt-3 text-[17px] leading-[1.6] text-[#405551] max-w-[58ch]">
+            <p className="mt-3 text-[16px] leading-[1.6] text-[#405551] max-w-[58ch]">
               The names sound alike, but they work differently. Some families use both.
             </p>
           </SectionReveal>
@@ -114,20 +114,20 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                 key={type.id}
                 className="rounded-[24px] border border-[#CBDCD7] bg-white p-7 sm:p-9 flex flex-col"
               >
-                <h3 className="font-display text-[26px] font-bold text-[#17433B]">{type.title}</h3>
-                <p className="mt-1.5 text-[17px] text-[#405551]">{type.summary}</p>
+                <h3 className="font-display text-title-medium font-bold text-[#17433B]">{type.title}</h3>
+                <p className="mt-1.5 text-[16px] text-[#405551]">{type.summary}</p>
                 <dl className="mt-6 border-t border-[#DCEBE6]">
                   {type.facts.map((fact) => (
                     <div
                       key={fact.label}
                       className="grid sm:grid-cols-[130px_1fr] gap-x-4 gap-y-0.5 py-3.5 border-b border-[#DCEBE6]"
                     >
-                      <dt className="text-[15px] font-bold text-[#2A6E61]">{fact.label}</dt>
+                      <dt className="text-[16px] font-bold text-[#2A6E61]">{fact.label}</dt>
                       <dd className="text-[16px] text-[#0E1F1C]">{fact.value}</dd>
                     </div>
                   ))}
                 </dl>
-                <p className="mt-6 text-[15px] font-bold text-[#0E1F1C]">Our services</p>
+                <p className="mt-6 text-[16px] font-bold text-[#0E1F1C]">Our services</p>
                 <ul className="mt-2 flex flex-wrap gap-x-5">
                   {SERVICES.filter((s) => s.category === type.id).map((s) => (
                     <li key={s.slug}>
@@ -152,11 +152,11 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
         <div className={`${WRAP} grid lg:grid-cols-12 gap-10 lg:gap-14`}>
           <SectionReveal variant="left" className="lg:col-span-5">
             <h2 className={`${H2} text-[#0E1F1C]`}>What Medicare pays for</h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#405551]">
+            <p className="mt-4 text-[16px] leading-[1.6] text-[#405551]">
               If you qualify, you pay nothing for covered home health services. Medical equipment, such
               as a walker, is billed separately.
             </p>
-            <h3 className="mt-8 font-display text-[21px] font-bold text-[#0E1F1C]">
+            <h3 className="mt-8 font-display text-title-card font-bold text-[#0E1F1C]">
               You may qualify if all three are true
             </h3>
             <ol className="mt-4 space-y-4">
@@ -172,7 +172,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
           </SectionReveal>
 
           <div className="lg:col-span-7 rounded-[24px] bg-white border border-[#DCEBE6] shadow-sm p-7 sm:p-10 self-start">
-            <h3 className="font-display text-[22px] font-bold text-[#17433B]">Covered</h3>
+            <h3 className="font-display text-title-card font-bold text-[#17433B]">Covered</h3>
             <ul className="mt-4 space-y-3">
               {MEDICARE_COVERED.map((item) => (
                 <li key={item} className="flex gap-3 text-[16px] leading-[1.5] text-[#0E1F1C]">
@@ -181,7 +181,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                 </li>
               ))}
             </ul>
-            <h3 className="mt-8 pt-8 border-t border-[#DCEBE6] font-display text-[22px] font-bold text-[#0E1F1C]">
+            <h3 className="mt-8 pt-8 border-t border-[#DCEBE6] font-display text-title-card font-bold text-[#0E1F1C]">
               Not covered
             </h3>
             <ul className="mt-4 space-y-3">
@@ -192,7 +192,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                 </li>
               ))}
             </ul>
-            <p className="mt-8 text-[15px] leading-[1.6] text-[#405551]">
+            <p className="mt-8 text-[16px] leading-[1.6] text-[#405551]">
               This is a general summary. If you have a Medicare Advantage plan, check with your plan
               too. We review your coverage with you before care begins.
             </p>
@@ -205,7 +205,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
         <div className={`${WRAP} grid lg:grid-cols-12 gap-8 lg:gap-14`}>
           <SectionReveal variant="left" className="lg:col-span-4">
             <h2 className={`${H2} text-[#0E1F1C]`}>Signs it&rsquo;s time to ask for help</h2>
-            <p className="mt-4 text-[17px] leading-[1.6] text-[#405551]">
+            <p className="mt-4 text-[16px] leading-[1.6] text-[#405551]">
               One of these is reason enough to call. For a medical emergency, always dial 911.
             </p>
           </SectionReveal>
@@ -213,7 +213,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
             {SIGNS_TO_CALL.map((sign) => (
               <li
                 key={sign}
-                className="py-5 border-b border-[#CBDCD7] font-display text-[19px] font-bold leading-snug text-[#0E1F1C]"
+                className="py-5 border-b border-[#CBDCD7] font-display text-[16px] font-bold leading-snug text-[#0E1F1C]"
               >
                 {sign}
               </li>
@@ -235,7 +235,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                       {i + 1}
                     </span>
                     <div>
-                      <h3 className="font-display text-[20px] font-bold">{step.title}</h3>
+                      <h3 className="font-display text-title-card font-bold">{step.title}</h3>
                       <p className="mt-0.5 text-[16px] text-white/85">{step.description}</p>
                     </div>
                   </li>
@@ -261,7 +261,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
             </div>
 
             <div className="lg:col-span-5 rounded-[22px] bg-white text-[#0E1F1C] p-7 sm:p-8 self-start">
-              <h3 className="font-display text-[22px] font-bold">Handy to have when you call</h3>
+              <h3 className="font-display text-title-card font-bold">Handy to have when you call</h3>
               <ul className="mt-5 space-y-3.5">
                 {FIRST_CALL_CHECKLIST.map((item) => (
                   <li key={item} className="flex gap-3 text-[16px] leading-[1.5]">
@@ -270,7 +270,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 pt-5 border-t border-[#DCEBE6] text-[15px] text-[#405551]">
+              <p className="mt-6 pt-5 border-t border-[#DCEBE6] text-[16px] text-[#405551]">
                 Missing something? Call anyway and we&rsquo;ll help you work it out.
               </p>
             </div>
@@ -281,7 +281,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
       {/* Trusted links */}
       <section className="pb-20 lg:pb-28">
         <div className={WRAP}>
-          <h2 className="font-display text-[26px] font-bold text-[#0E1F1C]">Learn more from trusted sources</h2>
+          <h2 className="font-display text-title-feature font-bold text-[#0E1F1C]">Learn more from trusted sources</h2>
           <ul className="mt-6 grid md:grid-cols-3 gap-x-10 gap-y-6">
             {EXTERNAL_RESOURCES.map((res) => (
               <li key={res.url} className="border-t border-[#CBDCD7] pt-5">
@@ -289,7 +289,7 @@ export function ResourcesPage({ onNavigate }: { onNavigate: (path: string) => vo
                   href={res.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[17px] font-bold text-[#17433B] underline underline-offset-4 decoration-[#A9C4BD] hover:decoration-[#17433B]"
+                  className="inline-flex items-center gap-2 text-[16px] font-bold text-[#17433B] underline underline-offset-4 decoration-[#A9C4BD] hover:decoration-[#17433B]"
                 >
                   <span>{res.name}</span>
                   <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />

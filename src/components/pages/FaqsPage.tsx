@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
+import { Plus } from 'lucide-react';
 import { CPR_CLASSES_ENABLED, IMAGES, SITE_INFO } from '../../data/siteData';
 import { MotionImage } from '../ui/MotionImage';
 import { PhoneText } from '../ui/PhoneText';
@@ -109,6 +110,8 @@ const FAQS = CATEGORY_ORDER.filter((c) => CPR_CLASSES_ENABLED || c !== 'cpr').fl
 );
 
 export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void }) {
+  const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
+
   return (
     <div className="bg-white">
       {/* Patterned Deep-Teal Hero */}
@@ -124,10 +127,10 @@ export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void })
               immediate
               text="Clear Answers"
               accent="About Care."
-              className="font-display text-[clamp(2.5rem,5vw,4.25rem)] font-extrabold leading-[1.03] tracking-[-0.03em]"
+              className="font-display text-title-page font-extrabold leading-[1.03] tracking-[-0.03em]"
             />
             <SectionReveal immediate variant="blur" delay={0.14}>
-              <p className="text-[17px] leading-[1.6] text-white/80 max-w-[48ch]">
+              <p className="text-[16px] leading-[1.6] text-white/80 max-w-[48ch]">
                 {CPR_CLASSES_ENABLED
                   ? 'Quick answers on Medicare home health, companion visits, referrals, and AHA CPR classes.'
                   : 'Quick answers on Medicare home health, companion visits, and referrals.'}
@@ -159,25 +162,62 @@ export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void })
         </svg>
       </section>
 
-      {/* Each question and its answer read as two sides of a conversation */}
-      <section className="bg-white py-16 lg:py-24 overflow-x-clip">
+      {/* One answer open at a time; the open row turns into a speech bubble */}
+      <section className="bg-white py-16 lg:py-24">
         <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
-          <div className="space-y-12 lg:space-y-16">
-            {FAQS.map((item) => (
-              <div key={item.id} className="flex flex-col gap-3">
-                <h2 className="self-start max-w-[92%] sm:max-w-[80%] rounded-[26px] rounded-bl-[4px] bg-[#F5B841] px-6 py-4 lg:px-8 lg:py-5 font-display text-[20px] lg:text-[24px] font-bold leading-[1.3] text-[#0D2924] text-balance">
-                  {item.question}
-                </h2>
-                <SectionReveal variant="right" className="self-end max-w-[92%] sm:max-w-[80%]">
-                  <p className="rounded-[26px] rounded-br-[4px] bg-[#17433B] px-6 py-5 lg:px-8 lg:py-6 text-[17px] lg:text-[19px] leading-[1.6] text-white">
-                    <PhoneText text={item.answer} />
-                  </p>
-                </SectionReveal>
-              </div>
-            ))}
+          <div className="space-y-4">
+            {FAQS.map((item) => {
+              const isOpen = item.id === openId;
+              return (
+                <div
+                  key={item.id}
+                  className={`rounded-[26px] rounded-bl-[4px] transition-colors duration-300 ${
+                    isOpen ? 'bg-[#17433B]' : 'bg-[#EEF5F3] hover:bg-[#DDEBE7]'
+                  }`}
+                >
+                  <h2>
+                    <button
+                      type="button"
+                      id={`faq-q-${item.id}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-a-${item.id}`}
+                      onClick={() => setOpenId(isOpen ? null : item.id)}
+                      className={`w-full flex items-center justify-between gap-5 px-6 py-5 lg:px-8 lg:py-6 text-left cursor-pointer rounded-[26px] rounded-bl-[4px] font-display text-title-medium font-bold leading-[1.3] transition-colors duration-300 ${
+                        isOpen ? 'focus-light text-white' : 'text-[#0E1F1C]'
+                      }`}
+                    >
+                      {item.question}
+                      <span
+                        aria-hidden="true"
+                        className={`shrink-0 flex items-center justify-center w-11 h-11 rounded-full transition duration-300 ${
+                          isOpen ? 'rotate-45 bg-[#F5B841] text-[#0D2924]' : 'bg-white text-[#17433B]'
+                        }`}
+                      >
+                        <Plus className="w-6 h-6" strokeWidth={2.5} />
+                      </span>
+                    </button>
+                  </h2>
+                  <div
+                    id={`faq-a-${item.id}`}
+                    role="region"
+                    aria-labelledby={`faq-q-${item.id}`}
+                    inert={!isOpen}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-6 pb-7 lg:px-8 lg:pb-8 lg:pr-28 text-[16px] leading-[1.6] text-white">
+                        <PhoneText text={item.answer} />
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
-          <p className="mt-16 lg:mt-20 text-center text-[17px] lg:text-[20px] leading-relaxed text-[#405551]">
+          <p className="mt-16 lg:mt-20 text-center text-[16px] leading-relaxed text-[#405551]">
             Have a different question?{' '}
             <a
               href="/contact"

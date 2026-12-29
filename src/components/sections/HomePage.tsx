@@ -188,10 +188,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 accent="at Home."
                 immediate
                 delay={0.08}
-                className="font-display text-[clamp(2.85rem,5.6vw,4.9rem)] font-extrabold leading-[1.01] tracking-[-0.03em] text-white"
+                className="font-display text-title-page font-extrabold leading-[1.01] tracking-[-0.03em] text-white"
               />
 
-              <p className="hero-stagger text-[17px] leading-[1.6] text-white/82 max-w-[42ch]">
+              <p className="hero-stagger text-[16px] leading-[1.6] text-white/82 max-w-[42ch]">
                 {CPR_CLASSES_ENABLED
                   ? 'Nursing, therapy, personal care & CPR classes across Central Florida.'
                   : 'Nursing, therapy & personal care across Central Florida.'}
@@ -202,7 +202,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <a
                     href="/enrollment"
                     onClick={nav('/enrollment')}
-                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[14px] font-bold hover:bg-[#F5B841] transition-all shadow-[0_14px_34px_-12px_rgba(229,155,17,0.55)] min-h-[50px]"
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[16px] font-bold hover:bg-[#F5B841] transition-all shadow-[0_14px_34px_-12px_rgba(229,155,17,0.55)] min-h-[50px]"
                   >
                     <span>Set an Appointment</span>
                     <ArrowRight className="w-4 h-4" />
@@ -212,7 +212,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 <MagneticWrap strength={0.16}>
                   <a
                     href={SITE_INFO.phoneHref}
-                    className="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white text-[14px] font-mono font-semibold hover:bg-white/10 transition-colors min-h-[50px]"
+                    className="inline-flex items-center gap-2 px-6 py-4 rounded-full border border-white/25 text-white text-[16px] font-mono font-semibold hover:bg-white/10 transition-colors min-h-[50px]"
                   >
                     <Phone className="w-4 h-4 text-[#F5B841]" />
                     <span>{SITE_INFO.phone}</span>
@@ -220,7 +220,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </MagneticWrap>
               </div>
 
-              <div className="hero-stagger pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/75">
+              <div className="hero-stagger pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[16px] text-white/75">
                 <span>Lake, Sumter, Hernando &amp; Citrus</span>
               </div>
             </div>
@@ -321,7 +321,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 text="Care that moves with"
                 accent="your life."
                 accentClassName="text-[#2A6E61]"
-                className="font-display text-[clamp(2.2rem,4.2vw,3.5rem)] font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0E1F1C]"
+                className="font-display text-title-section font-extrabold leading-[1.04] tracking-[-0.03em] text-[#0E1F1C]"
               />
             </div>
 
@@ -345,7 +345,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => switchCategory(tab.id)}
-                      className={`relative z-10 px-5 py-2.5 rounded-full text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`relative z-10 px-5 py-2.5 rounded-full text-[16px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
                         active ? 'text-white' : 'text-[#405551] hover:text-[#0E1F1C]'
                       }`}
                     >
@@ -404,14 +404,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     >
                       <div className="flex items-center gap-3 text-[#F5B841]">
                         <ServiceIconBySlug slug={service.slug} className="w-8 h-8" />
-                        <span className="font-mono text-[13px] font-semibold">
+                        <span className="font-mono text-[16px] font-semibold">
                           {service.number} · {service.categoryLabel}
                         </span>
                       </div>
-                      <h3 className="font-display text-[34px] font-bold leading-tight">
+                      <h3 className="font-display text-title-feature font-bold leading-tight">
                         {service.title}
                       </h3>
-                      <p className="text-[15px] text-white/85 max-w-[44ch]">{service.summary}</p>
+                      <p className="text-[16px] text-white/85 max-w-[44ch]">{service.summary}</p>
                       <div className="pt-2">
                         <a
                           href={`/services/${service.slug}`}
@@ -420,7 +420,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                             e.preventDefault();
                             onNavigate(`/services/${service.slug}`);
                           }}
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E59B11] text-[#0D2924] text-[13px] font-bold hover:bg-[#F5B841] transition-colors"
+                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#E59B11] text-[#0D2924] text-[16px] font-bold hover:bg-[#F5B841] transition-colors"
                         >
                           <span>Explore Service</span>
                           <ArrowUpRight className="w-4 h-4" />
@@ -429,7 +429,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     </motion.div>
                   ) : (
                     <div className="absolute inset-0 flex flex-col items-center justify-between py-7 text-white">
-                      <span className="font-mono text-[13px] text-[#F5B841]">{service.number}</span>
+                      <span className="font-mono text-[16px] text-[#F5B841]">{service.number}</span>
                       <span className="font-display font-bold text-[19px] tracking-[0.02em] [writing-mode:vertical-rl] rotate-180 whitespace-nowrap">
                         {service.shortTitle}
                       </span>
@@ -456,8 +456,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0D2924]/90 via-[#0D2924]/25 to-transparent" />
                   <div className="absolute inset-x-0 bottom-0 p-5 text-white space-y-1">
                     <p className="font-mono text-[11px] text-[#F5B841]">{service.number}</p>
-                    <h3 className="font-display text-[22px] font-bold">{service.title}</h3>
-                    <p className="text-[13px] text-white/80 line-clamp-2">{service.summary}</p>
+                    <h3 className="font-display text-title-card font-bold">{service.title}</h3>
+                    <p className="text-[16px] text-white/80 line-clamp-3">{service.summary}</p>
                   </div>
                 </a>
               </StaggerItem>
@@ -468,7 +468,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
             <a
               href="/services"
               onClick={nav('/services')}
-              className="action-link text-[15px] text-[#17433B]"
+              className="action-link text-[16px] text-[#17433B]"
             >
               <span>Browse all 8 Home Health &amp; Home Care services</span>
               <ArrowRight className="w-4 h-4" />
@@ -513,7 +513,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 as="h2"
                 text="CPR classes at our site—or"
                 accent="we come to you."
-                className="font-display text-[clamp(2.3rem,4.4vw,3.7rem)] font-extrabold leading-[1.04] tracking-[-0.03em]"
+                className="font-display text-title-section font-extrabold leading-[1.04] tracking-[-0.03em]"
               />
 
               <div className="flex flex-wrap gap-2.5 pt-1" role="tablist" aria-label="Preview CPR courses">
@@ -526,7 +526,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setActiveCprId(c.id)}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[13px] font-semibold transition-all cursor-pointer border ${
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-[16px] font-semibold transition-all cursor-pointer border ${
                         active
                           ? 'bg-[#F5B841] text-[#0D2924] border-[#F5B841]'
                           : 'bg-white/10 text-white border-white/20 hover:bg-white/20'
@@ -544,7 +544,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   <a
                     href="/cpr-information"
                     onClick={nav('/cpr-information')}
-                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[14px] font-bold hover:bg-[#F5B841] transition-colors"
+                    className="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-[#E59B11] text-[#0D2924] text-[16px] font-bold hover:bg-[#F5B841] transition-colors"
                   >
                     <span>Explore CPR Classes</span>
                     <ArrowRight className="w-4 h-4" />
@@ -570,13 +570,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
                       <span>{selectedCpr.duration} · {selectedCpr.format}</span>
                     </span>
                   </div>
-                  <h3 className="font-display text-[26px] sm:text-[30px] font-bold text-white leading-tight">
+                  <h3 className="font-display text-title-feature font-bold text-white leading-tight">
                     {selectedCpr.title}
                   </h3>
-                  <p className="text-[15px] leading-[1.65] text-white/85">
+                  <p className="text-[16px] leading-[1.65] text-white/85">
                     {selectedCpr.description}
                   </p>
-                  <p className="text-[13px] text-white/75 pt-3 border-t border-white/15">
+                  <p className="text-[16px] text-white/75 pt-3 border-t border-white/15">
                     <strong className="text-[#F5B841]">Ideal for:</strong> {selectedCpr.audience}
                   </p>
                 </motion.div>
@@ -609,7 +609,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           <StaggerGroup className="flex flex-wrap items-center justify-center gap-x-9 gap-y-3 pt-6 border-t border-white/15" stagger={0.07}>
             {PHILOSOPHY_PILLARS.map((p) => (
               <StaggerItem key={p.number}>
-                <span className="font-display text-[18px] font-semibold text-[#F5B841]">
+                <span className="font-display text-[16px] font-semibold text-[#F5B841]">
                   {p.title}
                 </span>
               </StaggerItem>
@@ -641,7 +641,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                     <blockquote className="font-display text-[clamp(1.45rem,2.9vw,2.3rem)] font-bold leading-[1.3] text-[#0E1F1C]">
                       &ldquo;{quote.quote}&rdquo;
                     </blockquote>
-                    <p className="text-[13px] text-[#5C726D]">{quote.source}</p>
+                    <p className="text-[16px] text-[#5C726D]">{quote.source}</p>
                   </motion.div>
                 </AnimatePresence>
               </div>
@@ -662,7 +662,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   >
                     <ArrowLeft className="w-4 h-4" />
                   </button>
-                  <span className="font-mono text-[13px] text-[#5C726D] tabular-nums">
+                  <span className="font-mono text-[16px] text-[#5C726D] tabular-nums">
                     0{quoteIdx + 1} / 0{FEEDBACK_THEMES.length}
                   </span>
                   <button

@@ -67,7 +67,7 @@ export function Footer({ onNavigate }: FooterProps) {
       {/* Night sky: the one thing most visitors come down here for */}
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pt-16 lg:pt-24 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
         <div className="max-w-xl space-y-4">
-          <h2 className="font-display text-[clamp(2rem,4vw,3.4rem)] font-extrabold leading-[1.05] tracking-[-0.025em]">
+          <h2 className="font-display text-title-section font-extrabold leading-[1.05] tracking-[-0.025em]">
             Care at home starts with a call.
           </h2>
           <p className="text-[16px] leading-relaxed text-white/80">
@@ -80,14 +80,14 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col items-start lg:items-end gap-5">
           <a
             href={SITE_INFO.phoneHref}
-            className="font-display text-[clamp(2.5rem,5.6vw,4.75rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F5B841] hover:text-white transition-colors whitespace-nowrap focus-light"
+            className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F5B841] hover:text-white transition-colors whitespace-nowrap focus-light"
           >
             {SITE_INFO.phone}
           </a>
           <a
             href="/enrollment"
             onClick={nav('/enrollment')}
-            className="inline-flex items-center gap-2 px-6 min-h-[50px] rounded-[14px] bg-white text-[#17433B] text-[15px] font-bold hover:bg-[#F5B841] transition-colors focus-light"
+            className="inline-flex items-center gap-2 px-6 min-h-[50px] rounded-[14px] bg-white text-[#17433B] text-[16px] font-bold hover:bg-[#F5B841] transition-colors focus-light"
           >
             <span>Set an Appointment</span>
             <ArrowUpRight className="w-4 h-4" />
@@ -128,7 +128,7 @@ export function Footer({ onNavigate }: FooterProps) {
       <div className="bg-[#17433B]">
         <ul
           aria-label="Counties we serve"
-          className="max-w-[1360px] mx-auto px-3 sm:px-8 lg:px-10 pt-3 grid grid-cols-4 gap-2 sm:gap-8 lg:gap-16 text-center text-[12px] sm:text-[15px] font-bold leading-tight"
+          className="max-w-[1360px] mx-auto px-3 sm:px-8 lg:px-10 pt-3 grid grid-cols-4 gap-2 sm:gap-8 lg:gap-16 text-center text-[12px] sm:text-[16px] font-bold leading-tight"
         >
           {HOUSES.map((house) => (
             <li key={house.county}>{house.county}</li>
@@ -145,7 +145,7 @@ export function Footer({ onNavigate }: FooterProps) {
                 className="h-12 w-auto object-contain"
               />
             </a>
-            <div className="mt-7 space-y-4 text-[15px]">
+            <div className="mt-7 space-y-4 text-[16px]">
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#2A6E61] mt-0.5 shrink-0" />
                 <div>
@@ -185,7 +185,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
           <nav aria-label="Footer" className="lg:col-span-7 grid sm:grid-cols-2 gap-10 lg:py-4">
             <div>
-              <h3 className="font-display text-[22px] font-extrabold mb-4">Care Services</h3>
+              <h3 className="font-display text-title-card font-extrabold mb-4">Care Services</h3>
               <ul className="text-[16px]">
                 {SERVICES.map((service) => (
                   <li key={service.slug}>
@@ -197,7 +197,7 @@ export function Footer({ onNavigate }: FooterProps) {
               </ul>
             </div>
             <div>
-              <h3 className="font-display text-[22px] font-extrabold mb-4">Our Agency</h3>
+              <h3 className="font-display text-title-card font-extrabold mb-4">Our Agency</h3>
               <ul className="text-[16px]">
                 {AGENCY_LINKS.map((link) => (
                   <li key={link.path}>
@@ -212,7 +212,7 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         {/* Extra bottom space on phones keeps this row clear of the floating corner buttons */}
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pb-28 sm:pb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[14px] text-white/80">
+        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pb-28 sm:pb-10 flex flex-col md:flex-row md:items-center justify-between gap-4 text-[16px] text-white/80">
           <p>© {new Date().getFullYear()} {SITE_INFO.name} All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
             {SOCIAL_LINKS.map((soc) => (

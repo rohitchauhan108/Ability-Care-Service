@@ -84,7 +84,7 @@ export function WhyAbilityCare({ onNavigate }: WhyAbilityCareProps) {
           {visitor.role}
         </span>
         <span
-          className={`block mt-1.5 text-[14px] xl:text-[15px] leading-relaxed transition-colors duration-300 ${
+          className={`block mt-1.5 text-[16px] leading-relaxed transition-colors duration-300 ${
             isActive ? 'text-white/85' : 'text-[#405551]'
           }`}
         >
@@ -107,7 +107,7 @@ export function WhyAbilityCare({ onNavigate }: WhyAbilityCareProps) {
               text="Comfort of home."
               accent="Clinical confidence."
               accentClassName="text-[#E59B11]"
-              className="font-display text-[clamp(2.2rem,4.4vw,3.8rem)] font-extrabold leading-[1.04] tracking-[-0.025em] text-[#0E1F1C]"
+              className="font-display text-title-section font-extrabold leading-[1.04] tracking-[-0.025em] text-[#0E1F1C]"
             />
           </div>
           <div className="lg:col-span-5 space-y-5">
@@ -118,7 +118,7 @@ export function WhyAbilityCare({ onNavigate }: WhyAbilityCareProps) {
               <a
                 href="/about"
                 onClick={nav('/about')}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] transition-colors"
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#17433B] text-white text-[16px] font-bold hover:bg-[#2A6E61] transition-colors"
               >
                 <span>About Our Team</span>
                 <ArrowRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ export function WhyAbilityCare({ onNavigate }: WhyAbilityCareProps) {
               <a
                 href="/careers"
                 onClick={nav('/careers')}
-                className="action-link text-[14px] text-[#0E1F1C] hover:text-[#17433B]"
+                className="action-link text-[16px] text-[#0E1F1C] hover:text-[#17433B]"
               >
                 <span>Join our team</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -190,7 +190,7 @@ export function WhyAbilityCare({ onNavigate }: WhyAbilityCareProps) {
               <a
                 href={active.link.path}
                 onClick={nav(active.link.path)}
-                className="focus-light absolute left-6 bottom-6 inline-flex items-center gap-2 min-h-11 text-white text-[17px] sm:text-[19px] font-bold hover:text-[#F5B841] transition-colors"
+                className="focus-light absolute left-6 bottom-6 inline-flex items-center gap-2 min-h-11 text-white text-[16px] font-bold hover:text-[#F5B841] transition-colors"
               >
                 <span>{active.link.label}</span>
                 <ArrowUpRight className="w-5 h-5" />
