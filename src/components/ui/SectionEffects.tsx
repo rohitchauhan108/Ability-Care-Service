@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { motion } from 'framer-motion';
 import TiltImport from 'react-parallax-tilt';
 
 const Tilt: typeof TiltImport =
@@ -402,60 +402,6 @@ export function AmbientAurora() {
       <div className="aurora-orb aurora-orb-1" />
       <div className="aurora-orb aurora-orb-2" />
       <div className="aurora-orb aurora-orb-3" />
-    </div>
-  );
-}
-
-/**
- * AnimatedConnectorPath
- * Draws a sleek horizontal dashed/curved path connecting the 4 enrollment steps on scroll.
- */
-export function AnimatedConnectorPath() {
-  const ref = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start 85%', 'end 55%'],
-  });
-  const pathLength = useSpring(scrollYProgress, {
-    stiffness: 120,
-    damping: 26,
-    restDelta: 0.001,
-  });
-
-  return (
-    <div
-      ref={ref}
-      className="hidden lg:block absolute top-7 left-10 right-10 h-6 pointer-events-none"
-      aria-hidden="true"
-    >
-      <svg
-        viewBox="0 0 1000 40"
-        fill="none"
-        preserveAspectRatio="none"
-        className="w-full h-full overflow-visible"
-      >
-        <path
-          d="M0 20 C 160 2, 320 38, 500 20 C 680 2, 840 38, 1000 20"
-          stroke="#CBDCD7"
-          strokeWidth="2.5"
-          strokeDasharray="6 8"
-          strokeLinecap="round"
-        />
-        <motion.path
-          d="M0 20 C 160 2, 320 38, 500 20 C 680 2, 840 38, 1000 20"
-          stroke="url(#abilityStepGrad)"
-          strokeWidth="3"
-          strokeLinecap="round"
-          style={{ pathLength }}
-        />
-        <defs>
-          <linearGradient id="abilityStepGrad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#D62828" />
-            <stop offset="45%" stopColor="#E59B11" />
-            <stop offset="100%" stopColor="#17433B" />
-          </linearGradient>
-        </defs>
-      </svg>
     </div>
   );
 }

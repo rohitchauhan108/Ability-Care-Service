@@ -11,14 +11,11 @@ import {
   ArrowUpRight,
   Clock,
   HeartPulse,
-  Mail,
-  MapPin,
   Phone,
 } from 'lucide-react';
 import {
   CPR_CLASSES_ENABLED,
   CPR_COURSES,
-  ENROLLMENT_STEPS,
   FEEDBACK_THEMES,
   GALLERY_STRIP,
   IMAGES,
@@ -29,11 +26,9 @@ import {
 } from '../../data/siteData';
 import { ServiceIconBySlug } from '../icons/CareIcons';
 import { MotionImage } from '../ui/MotionImage';
-import { InquiryForm } from '../ui/Forms';
 import { gsap } from '../ui/EditorialMotion';
 import {
   AmbientAurora,
-  AnimatedConnectorPath,
   EDITORIAL_EASE,
   MagneticWrap,
   MaskedHeadline,
@@ -45,6 +40,7 @@ import {
 import { SectionLabel } from '../ui/SectionLabel';
 import { HeroArches } from './HeroArches';
 import { ServiceArea } from './ServiceArea';
+import { StartingCare } from './StartingCare';
 import { WhyAbilityCare } from './WhyAbilityCare';
 
 const Marquee: typeof MarqueeImport =
@@ -685,107 +681,9 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ------------------------------------------------------------
-          10. CONNECTED 4-STEP FLOW WITH SCROLL-DRAWING SVG PATH
+          10. STARTING CARE: STAIRS THAT BECOME A RAMP
       ------------------------------------------------------------ */}
-      <section id="steps" className="section-pattern-mist py-20 lg:py-24">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-12">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
-            <MaskedHeadline
-              as="h2"
-              text="Starting care is"
-              accent="simple."
-              accentClassName="text-[#2A6E61]"
-              className="font-display text-[clamp(2rem,3.6vw,3rem)] font-extrabold text-[#0E1F1C] tracking-[-0.025em]"
-            />
-            <SectionReveal variant="right">
-              <a
-                href="/enrollment"
-                onClick={nav('/enrollment')}
-                className="action-link text-[15px] text-[#17433B]"
-              >
-                <span>Begin enrollment</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </SectionReveal>
-          </div>
-
-          <div className="relative">
-            <AnimatedConnectorPath />
-            <StaggerGroup className="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pt-2 relative z-10" stagger={0.1}>
-              {ENROLLMENT_STEPS.map((step) => (
-                <StaggerItem key={step.number}>
-                  <motion.div
-                    whileHover={{ y: -6 }}
-                    transition={{ type: 'spring', stiffness: 320, damping: 22 }}
-                    className="space-y-3 group"
-                  >
-                    <span className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[#17433B] text-[#F5B841] font-mono text-[15px] font-bold shadow-lg ring-4 ring-[#EEF5F3] group-hover:bg-[#E59B11] group-hover:text-[#0D2924] transition-colors">
-                      {step.number}
-                    </span>
-                    <h3 className="font-display text-[22px] font-bold text-[#0E1F1C]">{step.title}</h3>
-                    <p className="text-[15px] text-[#405551]">{step.description}</p>
-                  </motion.div>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------
-          11. CREATIVE SPLIT CONTACT HUB
-      ------------------------------------------------------------ */}
-      <section id="contact" className="bg-white py-20 lg:py-28">
-        <SectionReveal variant="scale" className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="grid lg:grid-cols-12 rounded-[32px] overflow-hidden shadow-[0_32px_80px_-32px_rgba(13,41,36,0.28)] border border-[#DCEBE6]">
-            <div className="lg:col-span-5 hero-teal-canvas relative text-white p-8 sm:p-12 flex flex-col justify-between gap-10 overflow-hidden">
-              <AmbientAurora />
-              <div className="relative z-10 space-y-4">
-                <SectionLabel tone="dark">
-                  Let&rsquo;s Talk
-                </SectionLabel>
-                <h2 className="font-display text-[36px] sm:text-[42px] font-extrabold leading-[1.05]">
-                  Ready for better care at home?
-                </h2>
-                <p className="text-[15px] text-white/80">
-                  Clermont office open Mon–Fri, 9am – 5pm.
-                </p>
-              </div>
-
-              <div className="relative z-10 space-y-4 text-[15px]">
-                <a href={SITE_INFO.phoneHref} className="flex items-center gap-3 font-mono font-bold hover:text-[#F5B841] transition-colors">
-                  <Phone className="w-4 h-4 text-[#F5B841]" />
-                  <span>{SITE_INFO.phone}</span>
-                </a>
-                <p className="text-[13px] text-white/70 pl-7 font-mono">
-                  Same number after hours
-                </p>
-                <p className="flex items-center gap-3 font-mono">
-                  <Phone className="w-4 h-4 text-[#F5B841] shrink-0" />
-                  <span>Fax: {SITE_INFO.fax}</span>
-                </p>
-                <a href={SITE_INFO.emailHref} className="flex items-center gap-3 hover:text-[#F5B841] transition-colors break-all">
-                  <Mail className="w-4 h-4 text-[#F5B841] shrink-0" />
-                  <span>{SITE_INFO.email}</span>
-                </a>
-                <a
-                  href={SITE_INFO.mapUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-start gap-3 hover:text-[#F5B841] transition-colors"
-                >
-                  <MapPin className="w-4 h-4 text-[#F5B841] mt-1 shrink-0" />
-                  <span>{SITE_INFO.fullAddress}</span>
-                </a>
-              </div>
-            </div>
-
-            <SpotlightCard glowColor="rgba(42, 110, 97, 0.08)" className="lg:col-span-7 bg-white p-8 sm:p-12">
-              <InquiryForm variant="contact" />
-            </SpotlightCard>
-          </div>
-        </SectionReveal>
-      </section>
+      <StartingCare onNavigate={onNavigate} />
     </div>
   );
 }

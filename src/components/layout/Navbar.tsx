@@ -21,6 +21,7 @@ const MARQUEE_ITEMS = [
 
 export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -28,7 +29,22 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
   const closeTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      if (y <= 120) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      // Ignore jitter: only react once the page has moved a few pixels one way.
+      if (Math.abs(y - lastY) < 6) return;
+      const goingDown = y > lastY;
+      setHidden(goingDown);
+      if (goingDown) setServicesOpen(false);
+      lastY = y;
+    };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -103,7 +119,13 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 pointer-events-none">
+      {/* Slides away on scroll down, returns on scroll up or when a link inside gets keyboard focus */}
+      <header
+        onFocusCapture={() => setHidden(false)}
+        className={`fixed top-0 left-0 right-0 z-50 pointer-events-none transition-transform duration-300 ease-out ${
+          hidden ? '-translate-y-[130%]' : 'translate-y-0'
+        }`}
+      >
         {/* Infinite Marquee Strip Above Header (tucks away once the page scrolls) */}
         <div
           className={`marquee-wrapper pointer-events-auto w-full bg-[#0D2924] text-white overflow-hidden flex items-center select-none transition-[height] duration-300 ${
@@ -150,6 +172,19 @@ export function Navbar({ currentPath, onNavigate }: NavbarProps) {
               aria-label="Primary navigation"
               className="hidden lg:flex items-center gap-6 text-[14px] font-bold uppercase tracking-[0.6px] text-[#17433B]"
             >
+              <a
+                href="/"
+                onClick={(e) => {
+                  e.preventDefault();
+                  go('/');
+                }}
+                className={`whitespace-nowrap py-2 border-b-[3px] transition-colors ${
+                  currentPath === '/' ? 'border-[#F5B841]' : 'border-transparent hover:border-[#CBDCD7]'
+                }`}
+              >
+                Home
+              </a>
+
               <a
                 href="/about"
                 onClick={(e) => {

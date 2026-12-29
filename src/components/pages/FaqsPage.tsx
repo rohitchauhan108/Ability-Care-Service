@@ -1,27 +1,23 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Minus, Phone, Plus } from 'lucide-react';
+import React from 'react';
 import { CPR_CLASSES_ENABLED, IMAGES, SITE_INFO } from '../../data/siteData';
 import { MotionImage } from '../ui/MotionImage';
+import { PhoneText } from '../ui/PhoneText';
 import {
   AmbientAurora,
   ClipReveal,
-  MagneticWrap,
   MaskedHeadline,
   SectionReveal,
-  SpotlightCard,
   TiltFrame,
 } from '../ui/SectionEffects';
 import { SectionLabel } from '../ui/SectionLabel';
 
-type FaqCategory = 'all' | 'home-health' | 'home-care' | 'cpr' | 'getting-started';
+type FaqCategory = 'home-health' | 'home-care' | 'cpr' | 'getting-started';
 
 interface FaqItem {
   id: string;
-  category: Exclude<FaqCategory, 'all'>;
-  categoryLabel: string;
+  category: FaqCategory;
   question: string;
   answer: string;
 }
@@ -30,7 +26,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'counties',
     category: 'getting-started',
-    categoryLabel: 'Getting Started',
     question: 'Which counties does Ability Care Services serve?',
     answer:
       'We are headquartered in Clermont, FL and serve Hernando, Lake, Sumter, and Citrus counties.',
@@ -38,7 +33,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'medicare',
     category: 'home-health',
-    categoryLabel: 'Home Health',
     question: 'Is Ability Care Services licensed in Florida?',
     answer:
       'Yes. Ability Care Services is licensed in Florida.',
@@ -46,7 +40,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'referral',
     category: 'home-health',
-    categoryLabel: 'Home Health',
     question: 'Do I need a doctor’s referral for home health services?',
     answer:
       'Skilled nursing, physical therapy, occupational therapy, speech therapy, and home health aide services typically require a physician order. Non-medical companion, homemaker, and appointment support can be arranged directly.',
@@ -54,7 +47,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'screening',
     category: 'getting-started',
-    categoryLabel: 'Getting Started',
     question: 'How are nurses, therapists, and caregivers screened?',
     answer:
       'Every professional undergoes extensive background checks, state requirement screening, training verification, and regular hands-on competency demonstrations.',
@@ -62,7 +54,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'services-difference',
     category: 'home-care',
-    categoryLabel: 'Home Care',
     question: 'What is the difference between Home Health and Home Care?',
     answer:
       'Home Health delivers clinical, physician-ordered care such as nursing and PT/OT/ST. Home Care focuses on everyday support including companionship, light housekeeping, errands, and appointment accompaniment.',
@@ -70,7 +61,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'appointment-companion',
     category: 'home-care',
-    categoryLabel: 'Home Care',
     question: 'Can a caregiver accompany my loved one to doctor visits?',
     answer:
       'Yes. Our Appointment Companion service provides steady accompaniment to scheduled medical visits, check-in help, and clear notes shared back with family.',
@@ -78,7 +68,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'after-hours',
     category: 'getting-started',
-    categoryLabel: 'Getting Started',
     question: 'What if I have an urgent question outside office hours?',
     answer:
       `Our main office is open ${SITE_INFO.hoursWeekday} (${SITE_INFO.phone}). For urgent needs outside business hours, call the same number. Always dial 911 for medical emergencies.`,
@@ -86,7 +75,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'cpr-location',
     category: 'cpr',
-    categoryLabel: 'CPR Classes',
     question: 'Where are AHA BLS & CPR classes held?',
     answer:
       'We hold classes at our Clermont training site (635 W. Highway 50, Suite E)—or our instructors can come directly to your facility or group.',
@@ -94,7 +82,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'cpr-blended',
     category: 'cpr',
-    categoryLabel: 'CPR Classes',
     question: 'How does the Heartcode BLS blended option work?',
     answer:
       'Complete the self-paced online portion through the American Heart Association website, bring your completion certificate, and finish your 30–45 minute hands-on skills check with us.',
@@ -102,7 +89,6 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'cpr-24h',
     category: 'cpr',
-    categoryLabel: 'CPR Classes',
     question: 'Can I book a CPR class starting within 24 hours?',
     answer:
       `For classes starting within 24 hours of a scheduled time, please call our office directly at ${SITE_INFO.phone} to check instructor availability.`,
@@ -110,32 +96,19 @@ const ALL_FAQS: FaqItem[] = [
   {
     id: 'start-care',
     category: 'getting-started',
-    categoryLabel: 'Getting Started',
     question: 'How quickly can services begin once I reach out?',
     answer:
       'Call 352-227-1411 or submit our enrollment form. Our coordinators review coverage, confirm any physician orders, and schedule an in-home assessment to get your care plan started.',
   },
 ];
 
-const FAQS = ALL_FAQS.filter((f) => CPR_CLASSES_ENABLED || f.category !== 'cpr');
+const CATEGORY_ORDER: FaqCategory[] = ['getting-started', 'home-health', 'home-care', 'cpr'];
 
-const CATEGORIES: { id: FaqCategory; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'getting-started', label: 'Getting Started' },
-  { id: 'home-health', label: 'Home Health' },
-  { id: 'home-care', label: 'Home Care' },
-  ...(CPR_CLASSES_ENABLED ? [{ id: 'cpr' as const, label: 'CPR Classes' }] : []),
-];
+const FAQS = CATEGORY_ORDER.filter((c) => CPR_CLASSES_ENABLED || c !== 'cpr').flatMap((c) =>
+  ALL_FAQS.filter((f) => f.category === c)
+);
 
 export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void }) {
-  const [activeCategory, setActiveCategory] = useState<FaqCategory>('all');
-  const [openId, setOpenId] = useState<string>(FAQS[0].id);
-
-  const filtered = useMemo(() => {
-    if (activeCategory === 'all') return FAQS;
-    return FAQS.filter((f) => f.category === activeCategory);
-  }, [activeCategory]);
-
   return (
     <div className="bg-white">
       {/* Patterned Deep-Teal Hero */}
@@ -186,148 +159,39 @@ export function FaqsPage({ onNavigate }: { onNavigate: (path: string) => void })
         </svg>
       </section>
 
-      {/* Interactive Accordion Section */}
-      <section className="section-pattern-mist py-16 lg:py-24">
-        <div className="max-w-[1000px] mx-auto px-5 sm:px-8 lg:px-10 space-y-10">
-          {/* Category Filter Tabs */}
-          <SectionReveal variant="rise">
-            <div
-              role="tablist"
-              aria-label="Filter FAQs"
-              className="flex flex-wrap gap-2 justify-center"
-            >
-              {CATEGORIES.map((cat) => {
-                const active = activeCategory === cat.id;
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => {
-                      setActiveCategory(cat.id);
-                      const first =
-                        cat.id === 'all' ? FAQS[0] : FAQS.find((f) => f.category === cat.id);
-                      if (first) setOpenId(first.id);
-                    }}
-                    className={`relative px-5 py-2.5 rounded-full text-[13px] font-bold transition-colors cursor-pointer ${
-                      active
-                        ? 'text-white'
-                        : 'bg-white text-[#405551] border border-[#CBDCD7] hover:border-[#2A6E61]'
-                    }`}
-                  >
-                    {active && (
-                      <motion.span
-                        layoutId="faqActiveTab"
-                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-[#17433B] shadow-sm -z-0"
-                      />
-                    )}
-                    <span className="relative z-10">{cat.label}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </SectionReveal>
-
-          {/* Accordion List */}
-          <motion.div layout className="space-y-3">
-            {filtered.map((item, idx) => {
-              const isOpen = openId === item.id;
-              return (
-                <motion.div
-                  key={item.id}
-                  layout
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.45, delay: Math.min(idx * 0.04, 0.24) }}
-                >
-                  <SpotlightCard
-                    className={`rounded-2xl border transition-colors bg-white ${
-                      isOpen ? 'border-[#17433B] shadow-md' : 'border-[#DCEBE6]'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenId(isOpen ? '' : item.id)}
-                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer"
-                    >
-                      <div className="space-y-1">
-                        <span className="text-[11px] font-bold uppercase tracking-[0.06em] text-[#2A6E61]">
-                          {item.categoryLabel}
-                        </span>
-                        <h2 className="font-display text-[19px] sm:text-[21px] font-bold text-[#0E1F1C]">
-                          {item.question}
-                        </h2>
-                      </div>
-                      <span
-                        className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-colors ${
-                          isOpen ? 'bg-[#17433B] text-[#F5B841]' : 'bg-[#EEF5F3] text-[#17433B]'
-                        }`}
-                      >
-                        {isOpen ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
-                      </span>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: 'auto', opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-6 pb-6 text-[15px] leading-[1.7] text-[#405551] border-t border-[#EEF5F3] pt-4">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </SpotlightCard>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Compact Still Have Questions CTA */}
-      <section className="py-16 bg-white">
-        <SectionReveal variant="scale" className="max-w-[1000px] mx-auto px-5 sm:px-8 lg:px-10">
-          <div className="hero-teal-canvas relative overflow-hidden text-white rounded-[28px] p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <AmbientAurora />
-            <div className="relative z-10 space-y-1.5">
-              <h2 className="font-display text-[28px] sm:text-[32px] font-extrabold">
-                Still have a question?
-              </h2>
-              <p className="text-[15px] text-white/80">
-                Speak directly with our Clermont office team.
-              </p>
-            </div>
-            <div className="relative z-10 flex flex-wrap gap-3">
-              <a
-                href={SITE_INFO.phoneHref}
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#17433B] font-mono text-[14px] font-bold hover:bg-[#EEF5F3]"
-              >
-                <Phone className="w-4 h-4" />
-                <span>{SITE_INFO.phone}</span>
-              </a>
-              <MagneticWrap>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('/contact')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#E59B11] text-[#0D2924] text-[14px] font-bold hover:bg-[#F5B841] cursor-pointer"
-                >
-                  <span>Contact Us</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </MagneticWrap>
-            </div>
+      {/* Each question and its answer read as two sides of a conversation */}
+      <section className="bg-white py-16 lg:py-24 overflow-x-clip">
+        <div className="max-w-[1040px] mx-auto px-5 sm:px-8">
+          <div className="space-y-12 lg:space-y-16">
+            {FAQS.map((item) => (
+              <div key={item.id} className="flex flex-col gap-3">
+                <h2 className="self-start max-w-[92%] sm:max-w-[80%] rounded-[26px] rounded-bl-[4px] bg-[#F5B841] px-6 py-4 lg:px-8 lg:py-5 font-display text-[20px] lg:text-[24px] font-bold leading-[1.3] text-[#0D2924] text-balance">
+                  {item.question}
+                </h2>
+                <SectionReveal variant="right" className="self-end max-w-[92%] sm:max-w-[80%]">
+                  <p className="rounded-[26px] rounded-br-[4px] bg-[#17433B] px-6 py-5 lg:px-8 lg:py-6 text-[17px] lg:text-[19px] leading-[1.6] text-white">
+                    <PhoneText text={item.answer} />
+                  </p>
+                </SectionReveal>
+              </div>
+            ))}
           </div>
-        </SectionReveal>
+
+          <p className="mt-16 lg:mt-20 text-center text-[17px] lg:text-[20px] leading-relaxed text-[#405551]">
+            Have a different question?{' '}
+            <a
+              href="/contact"
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigate('/contact');
+              }}
+              className="font-bold text-[#17433B] underline decoration-2 decoration-[#F5B841] underline-offset-[5px] hover:decoration-[#17433B]"
+            >
+              Send it to our Clermont office
+            </a>
+            .
+          </p>
+        </div>
       </section>
     </div>
   );

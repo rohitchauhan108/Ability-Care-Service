@@ -4,18 +4,18 @@ import React, { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { HomePage } from './sections/HomePage';
 import {
-  AboutPage,
   CareersPage,
   ContactPage,
   EnrollmentPage,
   MissionPage,
-  ServiceDetailPage,
   ServicesDirectoryPage,
   TestimonialsPage,
 } from './pages/InternalPages';
+import { AboutPage } from './pages/AboutPage';
 import { CprPage } from './pages/CprPage';
 import { FaqsPage } from './pages/FaqsPage';
 import { ResourcesPage } from './pages/ResourcesPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 
 function useNavigate() {
   const router = useRouter();

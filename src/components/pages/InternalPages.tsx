@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import {
-  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Check,
@@ -25,7 +24,6 @@ import {
   SERVICES,
   SITE_INFO,
   SOCIAL_LINKS,
-  TEAM_DISCIPLINES,
 } from '../../data/siteData';
 import { ServiceIconBySlug } from '../icons/CareIcons';
 import { MotionImage } from '../ui/MotionImage';
@@ -35,7 +33,6 @@ import {
   ClipReveal,
   MaskedHeadline,
   SectionReveal,
-  SpotlightCard,
   StaggerGroup,
   StaggerItem,
   TiltFrame,
@@ -105,61 +102,6 @@ export function PatternedHero({
 }
 
 /* ------------------------------------------------------------
-   ABOUT PAGE
------------------------------------------------------------- */
-export function AboutPage({ onNavigate }: NavProps) {
-  return (
-    <div className="bg-white">
-      <PatternedHero
-        eyebrow="About Us"
-        title="Grounded in Clermont."
-        accent="Built for Home."
-        subtitle="Screened, trained clinicians bringing compassionate care across Hernando, Lake, Sumter, and Citrus counties."
-        image={IMAGES.careersCareTeam}
-      />
-
-      <section className="py-20 bg-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
-          <ClipReveal direction="left" className="lg:col-span-6 rounded-[24px] shadow-lg">
-            <TiltFrame maxAngle={4}>
-              <MotionImage src={IMAGES.heroCareHome} alt="Caregiver smiling beside an older adult" aspectClass="aspect-[4/3]" imgClassName="object-top" />
-            </TiltFrame>
-          </ClipReveal>
-          <SectionReveal variant="right" className="lg:col-span-6 space-y-6">
-            <h2 className="font-display text-[36px] font-extrabold text-[#0E1F1C] leading-tight">
-              A trusted alternative to facility care
-            </h2>
-            <p className="text-[16px] leading-[1.7] text-[#405551]">
-              Every nurse, therapist, aide, and companion completes thorough background checks, licensing verification, and ongoing hands-on training.
-            </p>
-            <button
-              type="button"
-              onClick={() => onNavigate('/enrollment')}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] transition-colors cursor-pointer"
-            >
-              <span>Set an Appointment</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          </SectionReveal>
-        </div>
-      </section>
-
-      <section className="section-pattern-mist py-20">
-        <StaggerGroup className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 flex flex-wrap justify-between gap-8" stagger={0.07}>
-          {TEAM_DISCIPLINES.map((d) => (
-            <StaggerItem key={d.id} className="space-y-1">
-              <span className="font-mono text-[12px] font-bold text-[#E59B11]">{d.number}</span>
-              <h3 className="font-display text-[20px] font-bold text-[#0E1F1C]">{d.role}</h3>
-              <p className="text-[13px] text-[#5C726D]">{d.credentials}</p>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </section>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------
    MISSION PAGE
 ------------------------------------------------------------ */
 export function MissionPage({ onNavigate }: NavProps) {
@@ -211,7 +153,7 @@ export function ServicesDirectoryPage({ onNavigate }: NavProps) {
         image={IMAGES.heroAbilityMovement}
       />
 
-      <section className="py-20 section-pattern-grid">
+      <section className="py-20 section-pattern-grid overflow-x-clip">
         <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-20">
           {SERVICES.map((service, idx) => (
             <div
@@ -268,101 +210,6 @@ export function ServicesDirectoryPage({ onNavigate }: NavProps) {
               </SectionReveal>
             </div>
           ))}
-        </div>
-      </section>
-    </div>
-  );
-}
-
-/* ------------------------------------------------------------
-   SERVICE DETAIL PAGE
------------------------------------------------------------- */
-export function ServiceDetailPage({ slug, onNavigate }: { slug: string } & NavProps) {
-  const service = SERVICES.find((s) => s.slug === slug) ?? SERVICES[0];
-  const others = SERVICES.filter((s) => s.slug !== service.slug).slice(0, 3);
-
-  return (
-    <div className="bg-white">
-      <PatternedHero
-        eyebrow={`${service.number} · ${service.categoryLabel}`}
-        title={service.title}
-        subtitle={service.description}
-        image={service.image}
-      />
-
-      <section className="py-20 section-pattern-mist">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12">
-          <div className="lg:col-span-6 space-y-8">
-            <a
-              href="/services"
-              onClick={(e) => {
-                e.preventDefault();
-                onNavigate('/services');
-              }}
-              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#17433B] hover:underline"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>All services</span>
-            </a>
-
-            <div className="space-y-4">
-              <h2 className="font-display text-[28px] font-bold text-[#0E1F1C]">What’s included</h2>
-              <ul className="space-y-3">
-                {service.focusPoints.map((pt) => (
-                  <li key={pt} className="flex items-center gap-3 text-[16px] text-[#0E1F1C]">
-                    <span className="w-6 h-6 rounded-full bg-[#17433B] text-[#F5B841] flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5" />
-                    </span>
-                    <span>{pt}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-6 pt-4 border-t border-[#CBDCD7]">
-              <div>
-                <h3 className="font-display text-[18px] font-bold text-[#0E1F1C] mb-1">Best for</h3>
-                <p className="text-[14px] text-[#405551]">{service.whoItHelps}</p>
-              </div>
-              <div>
-                <h3 className="font-display text-[18px] font-bold text-[#0E1F1C] mb-1">Getting started</h3>
-                <p className="text-[14px] text-[#405551]">{service.howVisitsWork}</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 bg-white rounded-[26px] p-8 sm:p-10 shadow-lg">
-            <h3 className="font-display text-[26px] font-bold text-[#0E1F1C] mb-5">
-              Request {service.shortTitle}
-            </h3>
-            <InquiryForm variant="enrollment" defaultService={service.title} />
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 bg-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 space-y-8">
-          <h2 className="font-display text-[28px] font-bold text-[#0E1F1C]">More care options</h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            {others.map((item) => (
-              <a
-                key={item.slug}
-                href={`/services/${item.slug}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate(`/services/${item.slug}`);
-                }}
-                className="group relative rounded-2xl overflow-hidden aspect-[16/10] block"
-              >
-                <img src={item.image} alt={item.imageAlt} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0D2924]/90 via-transparent to-transparent" />
-                <div className="absolute bottom-5 left-5 right-5 text-white">
-                  <p className="font-mono text-[11px] text-[#F5B841]">{item.number}</p>
-                  <h3 className="font-display text-[22px] font-bold">{item.title}</h3>
-                </div>
-              </a>
-            ))}
-          </div>
         </div>
       </section>
     </div>
