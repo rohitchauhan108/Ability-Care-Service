@@ -80,7 +80,7 @@ export function Footer({ onNavigate }: FooterProps) {
         <div className="flex flex-col items-start lg:items-end gap-5">
           <a
             href={SITE_INFO.phoneHref}
-            className="font-display text-[clamp(2.25rem,4.4vw,3.75rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F5B841] hover:text-white transition-colors whitespace-nowrap focus-light"
+            className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-extrabold leading-none tracking-[-0.03em] text-[#F5B841] hover:text-white transition-colors whitespace-nowrap focus-light"
           >
             {SITE_INFO.phone}
           </a>

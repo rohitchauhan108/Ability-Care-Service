@@ -340,3 +340,43 @@ html[data-a11y-motion="paused"] * {
   transition-duration: 0.01ms !important;
 }
 
+
+/* ------------------------------------------------------------
+   Page loader: draw the house, light the windows, open the door
+------------------------------------------------------------ */
+.page-loader { animation: loader-enter 0.95s 1.05s linear both; }
+.loader-ground-in { transform-origin: left; animation: loader-run 0.3s ease-in both; }
+.loader-outline { stroke-dasharray: 1 1; animation: loader-draw 0.55s 0.27s cubic-bezier(0.45, 0, 0.4, 1) both; }
+.loader-ground-out { transform-origin: left; animation: loader-run 0.3s 0.78s ease-out both; }
+.loader-walls { animation: loader-fade 0.3s 0.5s ease-out both; }
+.loader-light { animation: loader-fade 0.22s 0.85s ease-out both; }
+.loader-logo { animation: loader-fade 0.4s 0.1s ease-out both; }
+.loader-door {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: loader-door 0.36s 1.05s cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+
+@keyframes loader-run { from { transform: scaleX(0); } }
+@keyframes loader-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes loader-fade { from { opacity: 0; } }
+@keyframes loader-door { to { transform: scaleX(0.16); } }
+
+/* The overlay with a door-shaped hole: closed, open, then as wide as the screen */
+@keyframes loader-enter {
+  0% {
+    clip-path: polygon(0 0, 0 100%, calc(50% + 28px) 100%, calc(50% + 28px) calc(50% - 44px), calc(50% + 28px) calc(50% - 44px), calc(50% + 28px) calc(50% + 60px), calc(50% + 28px) calc(50% + 60px), calc(50% + 28px) 100%, 100% 100%, 100% 0);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  38%, 44% {
+    clip-path: polygon(0 0, 0 100%, calc(50% - 19px) 100%, calc(50% - 19px) calc(50% - 44px), calc(50% + 28px) calc(50% - 44px), calc(50% + 28px) calc(50% + 60px), calc(50% - 19px) calc(50% + 60px), calc(50% - 19px) 100%, 100% 100%, 100% 0);
+    animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  100% {
+    clip-path: polygon(0 0, 0 100%, 0% 100%, 0% 0%, 100% 0%, 100% 100%, 0% 100%, 0% 100%, 100% 100%, 100% 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-loader { display: none; }
+}

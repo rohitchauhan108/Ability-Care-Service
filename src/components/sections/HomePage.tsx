@@ -279,7 +279,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </div>
 
       {/* ------------------------------------------------------------
-          03. SCROLL-LINKED VISUAL PHOTO STRIP WITH HOVER CAPTIONS
+          03. SCROLL-LINKED VISUAL PHOTO STRIP
       ------------------------------------------------------------ */}
       <section className="gallery-band py-10 bg-white overflow-hidden" aria-label="Care moments gallery">
         <div className="gallery-drift flex gap-4 sm:gap-5 px-4 w-max">
@@ -294,11 +294,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 aspectClass="aspect-[4/3]"
                 imgClassName="group-hover:scale-108 transition-transform duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0D2924]/82 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                <p className="text-[12px] font-medium text-white leading-snug translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
-                  {img.alt}
-                </p>
-              </div>
             </div>
           ))}
         </div>
