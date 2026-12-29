@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { ArrowUpRight, ExternalLink, MapPin, Phone, Mail, Clock } from 'lucide-react';
-import { CPR_CLASSES_ENABLED, CPR_PAGE_ENABLED, EMPLOYEE_FORMS, REAL_LINKS, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
+import { CPR_CLASSES_ENABLED, CPR_PAGE_ENABLED, SERVICES, SITE_INFO, SOCIAL_LINKS } from '../../data/siteData';
 
 interface FooterProps {
   onNavigate: (path: string) => void;
@@ -64,7 +64,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Sitemap Columns */}
         <div className="py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 border-b border-white/12">
-          <div className="lg:col-span-2 space-y-4">
+          <div className="lg:col-span-3 space-y-4">
             <h3 className="text-[13px] font-semibold text-[#F5B841]">Agency</h3>
             <ul className="space-y-2.5 text-[14px] text-white/80">
               {[
@@ -88,7 +88,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-4">
+          <div className="lg:col-span-4 space-y-4">
             <h3 className="text-[13px] font-semibold text-[#F5B841]">Care Services</h3>
             <ul className="space-y-2.5 text-[14px] text-white/80">
               {SERVICES.map((service) => (
@@ -105,40 +105,7 @@ export function Footer({ onNavigate }: FooterProps) {
             </ul>
           </div>
 
-          <div className="lg:col-span-3 space-y-4">
-            <h3 className="text-[13px] font-semibold text-[#F5B841]">For Our Staff</h3>
-            <ul className="space-y-2.5 text-[14px] text-white/80">
-              {CPR_CLASSES_ENABLED && (
-                <li>
-                  <a href={REAL_LINKS.cprCalendar} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
-                    <span>CPR Course Calendar</span>
-                    <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                  </a>
-                </li>
-              )}
-              <li>
-                <a href={REAL_LINKS.ceuChoice} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light">
-                  <span>CEU Choice</span>
-                  <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                </a>
-              </li>
-              {EMPLOYEE_FORMS.map((form) => (
-                <li key={form.url}>
-                  <a
-                    href={form.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 hover:text-white transition-colors focus-light"
-                  >
-                    <span>Weekly Form: {form.counties}</span>
-                    <ExternalLink className="w-3 h-3 opacity-60 shrink-0" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="lg:col-span-4 space-y-4">
+          <div className="lg:col-span-5 space-y-4">
             <h3 className="text-[13px] font-semibold text-[#F5B841]">Contact Information</h3>
             <div className="space-y-3 text-[14px] text-white/85">
               <div className="flex items-start gap-2.5">
