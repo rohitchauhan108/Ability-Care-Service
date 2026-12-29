@@ -36,14 +36,17 @@ function HeroPattern({ slug }: { slug: string }) {
   return (
     <div aria-hidden="true" className="absolute inset-0 overflow-hidden pointer-events-none">
       <div className="absolute inset-0 bg-[radial-gradient(60%_70%_at_0%_100%,rgba(245,184,65,0.26),transparent_70%),radial-gradient(55%_70%_at_45%_0%,rgba(78,140,126,0.6),transparent_70%)]" />
-      <div className="absolute -inset-10 -rotate-6 space-y-14 text-white/[0.13]">
-        {Array.from({ length: 11 }, (_, row) => (
-          <div key={row} className={`flex gap-20 ${row % 2 ? 'ml-[62px]' : ''}`}>
-            {Array.from({ length: 10 }, (_, i) => (
-              <ServiceIconBySlug key={i} slug={slug} className="shrink-0 w-11 h-11" />
-            ))}
-          </div>
-        ))}
+      {/* Fades out behind the copy so it stays easy to read */}
+      <div className="absolute inset-0 [mask-image:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6))] lg:[mask-image:radial-gradient(30%_46%_at_22%_56%,rgba(0,0,0,0.18)_70%,#000_100%)]">
+        <div className="absolute -inset-10 -rotate-6 space-y-12 text-white/[0.13] lg:text-white/[0.22]">
+          {Array.from({ length: 11 }, (_, row) => (
+            <div key={row} className={`flex gap-20 ${row % 2 ? 'ml-[62px]' : ''}`}>
+              {Array.from({ length: 10 }, (_, i) => (
+                <ServiceIconBySlug key={i} slug={slug} className="shrink-0 w-11 h-11 lg:w-16 lg:h-16" />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
