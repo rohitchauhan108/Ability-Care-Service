@@ -14,7 +14,6 @@ import {
   Mail,
   MapPin,
   Phone,
-  ShieldCheck,
 } from 'lucide-react';
 import {
   CPR_CLASSES_ENABLED,
@@ -22,12 +21,10 @@ import {
   ENROLLMENT_STEPS,
   FEEDBACK_THEMES,
   GALLERY_STRIP,
-  HOME_CARE_POSITIONS,
   IMAGES,
   PHILOSOPHY_PILLARS,
   SERVICES,
   SITE_INFO,
-  TEAM_DISCIPLINES,
   type ServiceCategory,
 } from '../../data/siteData';
 import { ServiceIconBySlug } from '../icons/CareIcons';
@@ -37,7 +34,6 @@ import { gsap } from '../ui/EditorialMotion';
 import {
   AmbientAurora,
   AnimatedConnectorPath,
-  ClipReveal,
   EDITORIAL_EASE,
   MagneticWrap,
   MaskedHeadline,
@@ -45,9 +41,11 @@ import {
   SpotlightCard,
   StaggerGroup,
   StaggerItem,
-  TiltFrame,
 } from '../ui/SectionEffects';
 import { SectionLabel } from '../ui/SectionLabel';
+import { HeroArches } from './HeroArches';
+import { ServiceArea } from './ServiceArea';
+import { WhyAbilityCare } from './WhyAbilityCare';
 
 const Marquee: typeof MarqueeImport =
   typeof MarqueeImport === 'function' ||
@@ -71,29 +69,16 @@ const RIBBON_ITEMS = [
   ...(CPR_CLASSES_ENABLED ? ['AHA BLS & CPR Training'] : []),
 ];
 
-const COUNTY_COORDS: Record<string, { cx: number; cy: number; labelX: number; labelY: number }> = {
-  citrus: { cx: 112, cy: 84, labelX: 112, labelY: 56 },
-  hernando: { cx: 120, cy: 146, labelX: 120, labelY: 178 },
-  sumter: { cx: 186, cy: 116, labelX: 186, labelY: 88 },
-  lake: { cx: 256, cy: 126, labelX: 256, labelY: 98 },
-};
-
 export function HomePage({ onNavigate }: HomePageProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [category, setCategory] = useState<ServiceCategory>('home-health');
   const [activeSlug, setActiveSlug] = useState<string>('skilled-nursing');
   const [quoteIdx, setQuoteIdx] = useState(0);
-  const [selectedCountyId, setSelectedCountyId] = useState<string>('lake');
   const [activeCprId, setActiveCprId] = useState<string>(CPR_COURSES[0].id);
 
   const visibleServices = useMemo(
     () => SERVICES.filter((s) => s.category === category),
     [category]
-  );
-
-  const selectedCounty = useMemo(
-    () => HOME_CARE_POSITIONS.find((c) => c.id === selectedCountyId) ?? HOME_CARE_POSITIONS[0],
-    [selectedCountyId]
   );
 
   const selectedCpr = useMemo(
@@ -125,28 +110,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
         stagger: 0.08,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
-      });
-
-      gsap.to('.parallax-up', {
-        yPercent: -12,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.overlap-story',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
-      });
-
-      gsap.to('.parallax-down', {
-        yPercent: 10,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: '.overlap-story',
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: true,
-        },
       });
 
       gsap.to('.gallery-drift', {
@@ -207,7 +170,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div ref={containerRef} className="overflow-x-clip bg-white relative">
       {/* ------------------------------------------------------------
-          01. PATTERNED DEEP-TEAL HERO + AURORA + 3D TILT COLLAGE
+          01. PATTERNED DEEP-TEAL HERO + AURORA + RISING ARCHES
       ------------------------------------------------------------ */}
       <section
         id="hero"
@@ -234,8 +197,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
 
               <p className="hero-stagger text-[17px] leading-[1.6] text-white/82 max-w-[42ch]">
                 {CPR_CLASSES_ENABLED
-                  ? 'Medicare-certified nursing, therapy, personal care & CPR classes across Central Florida.'
-                  : 'Medicare-certified nursing, therapy & personal care across Central Florida.'}
+                  ? 'Nursing, therapy, personal care & CPR classes across Central Florida.'
+                  : 'Nursing, therapy & personal care across Central Florida.'}
               </p>
 
               <div className="hero-stagger pt-2 flex flex-wrap items-center gap-4">
@@ -262,60 +225,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </div>
 
               <div className="hero-stagger pt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px] text-white/75">
-                <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-[#F5B841]" />
-                  <span>{SITE_INFO.accreditation}</span>
-                </span>
-                <span aria-hidden="true" className="text-white/30">·</span>
                 <span>Lake, Sumter, Hernando &amp; Citrus</span>
               </div>
             </div>
 
-            {/* Right Asymmetric Overlapping 3D Tilt Photography */}
-            <div className="lg:col-span-6 relative pb-10 sm:pb-0">
-              <ClipReveal immediate delay={0.14} className="rounded-[28px] shadow-[0_32px_80px_-24px_rgba(0,0,0,0.55)] border border-white/15">
-                <TiltFrame maxAngle={5}>
-                  <MotionImage
-                    src={IMAGES.heroAbilityMovement}
-                    alt="Smiling older woman walking with a walker alongside her physical therapist on a sunlit Florida patio"
-                    aspectClass="aspect-[16/11]"
-                    priority
-                  />
-                </TiltFrame>
-              </ClipReveal>
-
-              {/* Floating Overlapping Secondary Portrait */}
-              <motion.div
-                initial={{ opacity: 0, y: 36, scale: 0.92 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.85, delay: 0.32, ease: EDITORIAL_EASE }}
-                className="hidden sm:block absolute -bottom-10 -left-8 z-20 w-[42%] max-w-[230px]"
-              >
-                <div className="float-slow">
-                  <TiltFrame maxAngle={8}>
-                    <div className="rounded-2xl overflow-hidden border-[3px] border-white shadow-[0_24px_60px_-16px_rgba(0,0,0,0.5)]">
-                      <MotionImage
-                        src={IMAGES.heroCareHome}
-                        alt="Caregiver smiling warmly beside a senior woman"
-                        aspectClass="aspect-[4/5]"
-                        imgClassName="object-top"
-                        priority
-                      />
-                    </div>
-                  </TiltFrame>
-                </div>
-              </motion.div>
-
-              {/* Crisp Corner Label */}
-              <motion.div
-                initial={{ opacity: 0, y: -16 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.65, delay: 0.44, ease: EDITORIAL_EASE }}
-                className="hidden sm:flex items-center gap-2.5 absolute -top-5 right-5 z-20 bg-white text-[#0D2924] rounded-full px-4 py-2.5 shadow-xl text-[12px] font-bold"
-              >
-                <HeartPulse className="w-4 h-4 text-[#D62828]" />
-                <span>{CPR_CLASSES_ENABLED ? 'In-Home Care & CPR Training' : 'Medicare-Certified In-Home Care'}</span>
-              </motion.div>
+            {/* Right: three arches rising like the figures in the logo */}
+            <div className="lg:col-span-6">
+              <HeroArches />
             </div>
           </div>
 
@@ -566,270 +482,14 @@ export function HomePage({ onNavigate }: HomePageProps) {
       </section>
 
       {/* ------------------------------------------------------------
-          05. OVERLAPPING PARALLAX STORY BAND + TILT FRAMES
+          05. WHY ABILITY CARE: WHO COMES TO YOUR DOOR
       ------------------------------------------------------------ */}
-      <section id="why-us" className="overlap-story section-pattern-mist py-24 lg:py-32">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 relative h-[380px] sm:h-[480px]">
-            <div className="parallax-down w-[74%] relative z-0">
-              <ClipReveal direction="left" className="rounded-[24px] shadow-[0_24px_60px_-20px_rgba(13,41,36,0.35)] border-[3px] border-white">
-                <TiltFrame maxAngle={5}>
-                  <MotionImage
-                    src={IMAGES.storyHealingHome}
-                    alt="Caregiver holding the hand of an older adult over morning tea"
-                    aspectClass="aspect-[4/3]"
-                  />
-                </TiltFrame>
-              </ClipReveal>
-            </div>
-            <div className="parallax-up w-[52%] absolute right-0 bottom-0 z-10">
-              <ClipReveal
-                direction="up"
-                delay={0.14}
-                className="rounded-[22px] border-[4px] border-white shadow-2xl"
-              >
-                <TiltFrame maxAngle={7}>
-                  <MotionImage
-                    src={IMAGES.skilledNursing}
-                    alt="Registered nurse speaking warmly with a senior patient"
-                    aspectClass="aspect-[4/3]"
-                  />
-                </TiltFrame>
-              </ClipReveal>
-            </div>
-          </div>
-
-          <div className="lg:col-span-6 space-y-6 lg:pl-6">
-            <SectionReveal variant="right">
-              <SectionLabel>
-                Why Ability Care
-              </SectionLabel>
-            </SectionReveal>
-            <MaskedHeadline
-              as="h2"
-              text="Comfort of home."
-              accent="Clinical confidence."
-              accentClassName="text-[#E59B11]"
-              className="font-display text-[clamp(2.2rem,4vw,3.4rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0E1F1C]"
-            />
-            <SectionReveal variant="blur" delay={0.12}>
-              <p className="text-[16px] leading-[1.68] text-[#405551] max-w-[46ch]">
-                Background-checked, hands-on trained clinicians delivering care across Hernando, Lake, Sumter, and Citrus counties.
-              </p>
-            </SectionReveal>
-
-            <StaggerGroup className="grid sm:grid-cols-2 gap-3 pt-2" stagger={0.07}>
-              {TEAM_DISCIPLINES.slice(0, 4).map((t) => (
-                <StaggerItem key={t.id}>
-                  <div className="flex items-center gap-3 py-2.5 border-b border-[#CBDCD7]">
-                    <span className="font-mono text-[12px] font-bold text-[#E59B11]">{t.number}</span>
-                    <span className="text-[14px] font-semibold text-[#17433B]">{t.role}</span>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerGroup>
-
-            <SectionReveal variant="rise" delay={0.18} className="pt-3 flex flex-wrap gap-6 items-center">
-              <MagneticWrap>
-                <a
-                  href="/about"
-                  onClick={nav('/about')}
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-[#17433B] text-white text-[14px] font-bold hover:bg-[#2A6E61] transition-colors"
-                >
-                  <span>About Our Team</span>
-                  <ArrowRight className="w-4 h-4" />
-                </a>
-              </MagneticWrap>
-              <a
-                href="/careers"
-                onClick={nav('/careers')}
-                className="action-link text-[14px] text-[#0E1F1C] hover:text-[#17433B]"
-              >
-                <span>Join our team</span>
-                <ArrowUpRight className="w-4 h-4" />
-              </a>
-            </SectionReveal>
-          </div>
-        </div>
-      </section>
+      <WhyAbilityCare onNavigate={onNavigate} />
 
       {/* ------------------------------------------------------------
           06. INTERACTIVE CENTRAL FLORIDA COUNTY EXPLORER
       ------------------------------------------------------------ */}
-      <section id="service-area" className="py-20 lg:py-28 bg-white">
-        <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 grid lg:grid-cols-12 gap-12 items-center">
-          <div className="lg:col-span-6 space-y-6">
-            <SectionReveal variant="left">
-              <SectionLabel>
-                Service Area
-              </SectionLabel>
-            </SectionReveal>
-            <MaskedHeadline
-              as="h2"
-              text="Local care across"
-              accent="4 counties."
-              accentClassName="text-[#2A6E61]"
-              className="font-display text-[clamp(2.1rem,3.8vw,3.2rem)] font-extrabold leading-[1.06] tracking-[-0.025em] text-[#0E1F1C]"
-            />
-
-            {/* Interactive County Selector */}
-            <div className="flex flex-wrap gap-2" role="tablist" aria-label="Select a county">
-              {HOME_CARE_POSITIONS.map((c) => {
-                const isSelected = c.id === selectedCountyId;
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    onClick={() => setSelectedCountyId(c.id)}
-                    className={`relative px-4 py-2.5 rounded-full text-[13px] font-bold transition-colors cursor-pointer whitespace-nowrap ${
-                      isSelected
-                        ? 'text-white'
-                        : 'text-[#17433B] bg-[#EEF5F3] hover:bg-[#DCEBE6]'
-                    }`}
-                  >
-                    {isSelected && (
-                      <motion.span
-                        layoutId="activeCountyChip"
-                        transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-                        className="absolute inset-0 rounded-full bg-[#17433B] -z-0"
-                      />
-                    )}
-                    <span className="relative z-10">{c.county.replace(' County', '')}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={selectedCounty.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-              >
-                <SpotlightCard className="rounded-[24px] bg-[#EEF5F3] border border-[#CBDCD7] p-7 space-y-3">
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-display text-[24px] font-bold text-[#0E1F1C]">
-                      {selectedCounty.county}
-                    </h3>
-                    <span className="font-mono text-[12px] font-semibold text-[#2A6E61]">
-                      Central Florida
-                    </span>
-                  </div>
-                  <p className="text-[15px] leading-[1.6] text-[#405551]">
-                    Serving communities including <strong className="text-[#0E1F1C]">{selectedCounty.cities}</strong>.
-                  </p>
-                  <div className="pt-2 flex flex-wrap items-center gap-5 text-[14px]">
-                    <a
-                      href={SITE_INFO.phoneHref}
-                      className="inline-flex items-center gap-2 font-mono font-bold text-[#17433B] hover:text-[#2A6E61]"
-                    >
-                      <Phone className="w-4 h-4 text-[#E59B11]" />
-                      <span>{SITE_INFO.phone}</span>
-                    </a>
-                    <a
-                      href="/careers"
-                      onClick={nav('/careers')}
-                      className="action-link text-[#17433B]"
-                    >
-                      <span>View openings</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          {/* Interactive Stylized Region Map SVG */}
-          <SectionReveal variant="scale" className="lg:col-span-6">
-            <TiltFrame maxAngle={4} glare={false}>
-              <div className="hero-teal-canvas relative rounded-[30px] p-8 sm:p-10 text-white shadow-[0_28px_70px_-28px_rgba(13,41,36,0.45)] overflow-hidden">
-                <AmbientAurora />
-                <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/15">
-                  <div>
-                    <p className="text-[12px] font-semibold text-[#F5B841]">Clermont Headquarters</p>
-                    <p className="text-[14px] text-white/85">{SITE_INFO.fullAddress}</p>
-                  </div>
-                  <a
-                    href={SITE_INFO.mapUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#F5B841] hover:underline shrink-0"
-                  >
-                    <MapPin className="w-4 h-4" />
-                    <span>Directions</span>
-                  </a>
-                </div>
-
-                <svg
-                  viewBox="0 0 360 220"
-                  className="w-full h-auto mt-4 select-none"
-                  role="img"
-                  aria-label="Interactive map showing Citrus, Hernando, Sumter, and Lake counties"
-                >
-                  {/* Subtle decorative contour arcs */}
-                  <path
-                    d="M40 190 Q 95 40, 210 38 T 330 140"
-                    fill="none"
-                    stroke="rgba(255,255,255,0.12)"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 6"
-                  />
-                  {/* Connecting network lines between the 4 counties */}
-                  <line x1="112" y1="84" x2="186" y2="116" stroke="rgba(245,184,65,0.4)" strokeWidth="2" />
-                  <line x1="120" y1="146" x2="186" y2="116" stroke="rgba(245,184,65,0.4)" strokeWidth="2" />
-                  <line x1="186" y1="116" x2="256" y2="126" stroke="rgba(245,184,65,0.6)" strokeWidth="2.5" />
-                  <line x1="112" y1="84" x2="120" y2="146" stroke="rgba(255,255,255,0.22)" strokeWidth="1.5" />
-
-                  {HOME_CARE_POSITIONS.map((c) => {
-                    const pos = COUNTY_COORDS[c.id];
-                    const active = c.id === selectedCountyId;
-                    return (
-                      <g
-                        key={c.id}
-                        onClick={() => setSelectedCountyId(c.id)}
-                        className="cursor-pointer"
-                      >
-                        <motion.circle
-                          cx={pos.cx}
-                          cy={pos.cy}
-                          r={active ? 30 : 18}
-                          fill={active ? 'rgba(229,155,17,0.22)' : 'rgba(255,255,255,0.08)'}
-                          animate={{ r: active ? 32 : 16, opacity: active ? 1 : 0.6 }}
-                          transition={{ type: 'spring', stiffness: 240, damping: 20 }}
-                        />
-                        <circle
-                          cx={pos.cx}
-                          cy={pos.cy}
-                          r={active ? 11 : 7}
-                          fill={active ? '#F5B841' : '#ffffff'}
-                          stroke="#0D2924"
-                          strokeWidth="3"
-                        />
-                        <text
-                          x={pos.labelX}
-                          y={pos.labelY}
-                          textAnchor="middle"
-                          fill={active ? '#F5B841' : 'rgba(255,255,255,0.85)'}
-                          fontSize={active ? '14' : '12'}
-                          fontWeight="700"
-                          fontFamily="Bricolage Grotesque, sans-serif"
-                        >
-                          {c.county.replace(' County', '')}
-                        </text>
-                      </g>
-                    );
-                  })}
-                </svg>
-              </div>
-            </TiltFrame>
-          </SectionReveal>
-        </div>
-      </section>
+      <ServiceArea onNavigate={onNavigate} />
 
       {/* ------------------------------------------------------------
           07. FULL-BLEED PARALLAX CPR SPOTLIGHT + INTERACTIVE COURSE PREVIEW
@@ -1099,8 +759,10 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 </a>
                 <p className="text-[13px] text-white/70 pl-7 font-mono">
                   Same number after hours
-                  <br />
-                  Fax: {SITE_INFO.fax}
+                </p>
+                <p className="flex items-center gap-3 font-mono">
+                  <Phone className="w-4 h-4 text-[#F5B841] shrink-0" />
+                  <span>Fax: {SITE_INFO.fax}</span>
                 </p>
                 <a href={SITE_INFO.emailHref} className="flex items-center gap-3 hover:text-[#F5B841] transition-colors break-all">
                   <Mail className="w-4 h-4 text-[#F5B841] shrink-0" />

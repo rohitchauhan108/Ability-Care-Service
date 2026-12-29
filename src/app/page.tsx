@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     : 'Ability Care Services — Home Health & Companionship in Clermont, FL',
   description:
     CPR_CLASSES_ENABLED
-      ? 'Medicare-certified home health, personal home care, and AHA BLS CPR training in Clermont, Florida serving Lake, Sumter, Hernando, and Citrus counties.'
-      : 'Medicare-certified home health and personal home care in Clermont, Florida serving Lake, Sumter, Hernando, and Citrus counties.',
+      ? 'Home health, personal home care, and AHA BLS CPR training in Clermont, Florida serving Lake, Sumter, Hernando, and Citrus counties.'
+      : 'Home health and personal home care in Clermont, Florida serving Lake, Sumter, Hernando, and Citrus counties.',
   alternates: { canonical: '/' },
 };
 

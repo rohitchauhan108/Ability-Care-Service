@@ -132,11 +132,6 @@ export function AboutPage({ onNavigate }: NavProps) {
             <p className="text-[16px] leading-[1.7] text-[#405551]">
               Every nurse, therapist, aide, and companion completes thorough background checks, licensing verification, and ongoing hands-on training.
             </p>
-            <div className="flex flex-wrap gap-6 pt-3 border-t border-[#E4ECEA] font-mono text-[13px] text-[#17433B]">
-              <span>{SITE_INFO.accreditation}</span>
-              <span>·</span>
-              <span>{SITE_INFO.medicareStatus}</span>
-            </div>
             <button
               type="button"
               onClick={() => onNavigate('/enrollment')}
@@ -736,12 +731,12 @@ export function ContactPage() {
             <AmbientAurora />
             <div className="relative z-10 space-y-6">
               <div className="flex items-start gap-3">
-                <Phone className="w-5 h-5 text-[#F5B841] mt-0.5" />
-                <div>
-                  <a href={SITE_INFO.phoneHref} className="font-mono font-bold block">{SITE_INFO.phone}</a>
-                  <p className="text-[13px] text-white/75 font-mono">Same number after hours</p>
-                  <p className="text-[13px] text-white/75 font-mono">Fax: {SITE_INFO.fax}</p>
-                </div>
+                <Phone className="w-5 h-5 text-[#F5B841] mt-0.5 shrink-0" />
+                <p className="font-mono">Phone: <a href={SITE_INFO.phoneHref}>{SITE_INFO.phone}</a></p>
+              </div>
+              <div className="flex items-start gap-3">
+                <Phone className="w-5 h-5 text-[#F5B841] mt-0.5 shrink-0" />
+                <p className="font-mono">Fax: {SITE_INFO.fax}</p>
               </div>
               <div className="flex items-start gap-3">
                 <Mail className="w-5 h-5 text-[#F5B841] mt-0.5 shrink-0" />
@@ -749,7 +744,18 @@ export function ContactPage() {
               </div>
               <div className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-[#F5B841] mt-0.5 shrink-0" />
-                <a href={SITE_INFO.mapUrl} target="_blank" rel="noopener noreferrer">{SITE_INFO.fullAddress}</a>
+                <div>
+                  <p>{SITE_INFO.fullAddress}</p>
+                  <a
+                    href={SITE_INFO.mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 mt-1 text-[13px] text-[#F5B841] hover:underline"
+                  >
+                    <span>View Map &amp; Directions</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
               <div className="flex items-start gap-3">
                 <Clock className="w-5 h-5 text-[#F5B841] mt-0.5 shrink-0" />
@@ -774,6 +780,16 @@ export function ContactPage() {
           <div className="lg:col-span-7 bg-white p-8 sm:p-12">
             <InquiryForm variant="contact" />
           </div>
+        </div>
+        <div className="mt-10 rounded-[32px] overflow-hidden shadow-xl bg-white">
+          <iframe
+            src={SITE_INFO.mapEmbedUrl}
+            title={`Map showing ${SITE_INFO.name} at ${SITE_INFO.fullAddress}`}
+            className="block w-full h-[320px] sm:h-[450px] border-0"
+            loading="lazy"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
         </div>
         </SectionReveal>
       </section>

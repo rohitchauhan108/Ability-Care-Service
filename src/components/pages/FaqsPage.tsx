@@ -39,9 +39,9 @@ const ALL_FAQS: FaqItem[] = [
     id: 'medicare',
     category: 'home-health',
     categoryLabel: 'Home Health',
-    question: 'Is Ability Care Services Medicare-certified and accredited?',
+    question: 'Is Ability Care Services licensed in Florida?',
     answer:
-      'Yes. We are a Medicare-certified home health provider, accredited by the Accreditation Commission for Health Care (ACHC) and licensed in Florida.',
+      'Yes. Ability Care Services is licensed in Florida.',
   },
   {
     id: 'referral',

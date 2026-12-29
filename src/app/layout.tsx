@@ -1,20 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Nunito } from 'next/font/google';
 import './globals.css';
 import { ClientShell } from '../components/ClientShell';
 import { CPR_CLASSES_ENABLED, SITE_INFO } from '../data/siteData';
 
-const bricolage = Bricolage_Grotesque({
+const nunito = Nunito({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
-  variable: '--font-bricolage',
-  display: 'swap',
-});
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-dm-sans',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-nunito',
   display: 'swap',
 });
 
@@ -43,12 +36,11 @@ export const metadata: Metadata = {
   },
   description:
     CPR_CLASSES_ENABLED
-      ? 'Medicare-certified home health, personal care, and AHA BLS CPR training in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.'
-      : 'Medicare-certified home health, personal care, and companion care in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.',
+      ? 'Home health, personal care, and AHA BLS CPR training in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.'
+      : 'Home health, personal care, and companion care in Clermont, FL serving Lake, Sumter, Hernando, and Citrus counties.',
   keywords: [
     'home health care Clermont FL',
     'Ability Care Services',
-    'Medicare certified home health Florida',
     'skilled nursing Lake County FL',
     'physical therapy at home Clermont',
     'companion care Sumter Hernando Citrus',
@@ -81,8 +73,8 @@ export const metadata: Metadata = {
       : 'Ability Care Services — Home Health & Companionship in Clermont, FL',
     description:
       CPR_CLASSES_ENABLED
-        ? 'Medicare-certified home health, personal care, and AHA BLS CPR training across Lake, Sumter, Hernando, and Citrus counties.'
-        : 'Medicare-certified home health, personal care, and companion care across Lake, Sumter, Hernando, and Citrus counties.',
+        ? 'Home health, personal care, and AHA BLS CPR training across Lake, Sumter, Hernando, and Citrus counties.'
+        : 'Home health, personal care, and companion care across Lake, Sumter, Hernando, and Citrus counties.',
     images: ['/src/assets/images/hero_ability_movement_1798265463809.jpg'],
   },
   robots: {
@@ -134,11 +126,6 @@ const medicalBusinessJsonLd = {
     { '@type': 'AdministrativeArea', name: 'Hernando County, FL' },
     { '@type': 'AdministrativeArea', name: 'Citrus County, FL' },
   ],
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'accreditation',
-    recognizedBy: { '@type': 'Organization', name: 'Accreditation Commission for Health Care (ACHC)' },
-  },
   medicalSpecialty: [
     'Nursing',
     'PhysicalTherapy',
@@ -155,7 +142,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+      className={`${nunito.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="bg-white text-[#0E1F1C] antialiased selection:bg-[#2A6E61] selection:text-white">

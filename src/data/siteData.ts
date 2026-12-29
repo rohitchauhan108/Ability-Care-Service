@@ -55,7 +55,7 @@ export interface ExternalResource {
 export const CPR_CLASSES_ENABLED: boolean = false;
 
 /** Shows the /cpr-information page with its menu, footer and sitemap links. */
-export const CPR_PAGE_ENABLED: boolean = true;
+export const CPR_PAGE_ENABLED: boolean = false;
 
 export const IMAGES = {
   logo: '/src/assets/images/ability_care_logo.png',
@@ -87,10 +87,10 @@ export const SITE_INFO = {
   fullAddress: '635 W. Highway 50, Suite E, Clermont, FL 34711',
   mapUrl:
     'https://www.google.com/maps/search/?api=1&query=635+W+Highway+50+Suite+E+Clermont+FL+34711',
+  mapEmbedUrl:
+    'https://www.google.com/maps?q=635+W+Highway+50+Suite+E+Clermont+FL+34711&z=15&output=embed',
   hoursWeekday: 'Mon – Fri: 9am – 5pm',
   hoursWeekend: 'Sat & Sun: Closed',
-  accreditation: 'ACHC Accredited',
-  medicareStatus: 'Medicare-Certified',
   counties: ['Lake County', 'Sumter County', 'Hernando County', 'Citrus County'],
   missionStatement:
     'We strive to provide a comprehensive brand of care that radiates throughout the entire home, giving hope and touching the lives of those we serve—preserving dignity, independence, and quality of life.',

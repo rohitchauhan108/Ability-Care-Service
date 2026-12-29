@@ -8,8 +8,8 @@ export const metadata: Metadata = {
     : 'Frequently Asked Questions — Home Health & Home Care',
   description:
     CPR_CLASSES_ENABLED
-      ? 'Answers about Medicare-certified home health, companion care, doctor referrals, background screening, service counties, and AHA CPR classes.'
-      : 'Answers about Medicare-certified home health, companion care, doctor referrals, background screening, and service counties.',
+      ? 'Answers about home health, companion care, doctor referrals, background screening, service counties, and AHA CPR classes.'
+      : 'Answers about home health, companion care, doctor referrals, background screening, and service counties.',
   alternates: { canonical: '/faqs' },
 };
 
@@ -27,10 +27,10 @@ const faqJsonLd = {
     },
     {
       '@type': 'Question',
-      name: 'Is Ability Care Services Medicare-certified and accredited?',
+      name: 'Is Ability Care Services licensed in Florida?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes. We are a Medicare-certified home health provider, accredited by the Accreditation Commission for Health Care (ACHC) and licensed in Florida.',
+        text: 'Yes. Ability Care Services is licensed in Florida.',
       },
     },
     {
