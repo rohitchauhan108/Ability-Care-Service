@@ -439,7 +439,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
           </SectionReveal>
 
           {/* Mobile / Tablet: Sleek Full-Bleed Photo Cards */}
-          <StaggerGroup className="grid sm:grid-cols-2 gap-4 lg:hidden">
+          <StaggerGroup key={category} className="grid sm:grid-cols-2 gap-4 lg:hidden">
             {visibleServices.map((service) => (
               <StaggerItem key={service.slug}>
                 <a
